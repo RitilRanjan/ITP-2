@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigravity ITP — Interactive Theorem Prover</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --panel-alt: #f1f5f9;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --cmd-red: #dc2626;
+    --green: #16a34a;
+    --orange: #ea580c;
+    --p0: #dc2626;
+    --p1: #16a34a;
+    --p2: #2563eb;
+    --p3: #c026d3;
+    --p4: #0d9488;
+    --p5: #d97706;
+  }
+  body.dark {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-alt: #162032;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --cmd-red: #f87171;
+    --green: #4ade80;
+    --orange: #fb923c;
+    --p0: #f87171;
+    --p1: #4ade80;
+    --p2: #60a5fa;
+    --p3: #e879f9;
+    --p4: #2dd4bf;
+    --p5: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+  aside {
+    width: 300px;
+    background: var(--panel-alt);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    flex-shrink: 0;
+    transition: width 0.2s ease, border-color 0.2s ease;
+  }
+  body.sidebar-collapsed aside {
+    width: 0;
+    border-right-color: transparent;
+    overflow: hidden;
+  }
+  .sidebar-toggle {
+    position: fixed;
+    top: 12px;
+    left: 308px;
+    z-index: 30;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    transition: left 0.2s ease;
+  }
+  .sidebar-toggle:hover { border-color: var(--accent); }
+  body.sidebar-collapsed .sidebar-toggle { left: 12px; }
+  .brand {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .btn {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-section {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .theory-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .game-group { border-bottom: 1px solid var(--border); }
+  .game-header {
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+  }
+  .level-list { display: none; padding-bottom: 6px; }
+  .game-group.open .level-list { display: block; }
+  .level-item {
+    padding: 6px 14px 6px 22px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .level-item:hover { color: var(--text); background: rgba(2,132,199,0.08); }
+  .level-item.active {
+    color: var(--text);
+    background: rgba(2,132,199,0.14);
+    border-left: 3px solid var(--accent);
+    font-weight: 600;
+  }
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 32px 32px 54px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .topbar h1 { margin: 0; font-size: 20px; }
+  .badge {
+    background: rgba(2,132,199,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(2,132,199,0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card h2 {
+    margin: 0 0 10px 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .expr {
+    font-family: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.6;
+    word-break: break-word;
+  }
+  .paren { font-weight: 700; padding: 0 1px; border-radius: 3px; }
+  .depth-0 { color: var(--p0); }
+  .depth-1 { color: var(--p1); }
+  .depth-2 { color: var(--p2); }
+  .depth-3 { color: var(--p3); }
+  .depth-4 { color: var(--p4); }
+  .depth-5 { color: var(--p5); }
+  .paren.hovered { background: rgba(0,0,0,0.12); outline: 1px solid currentColor; }
+  body.dark .paren.hovered { background: rgba(255,255,255,0.2); }
+  .goal-item {
+    padding: 7px 10px;
+    background: var(--panel-alt);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    border-left: 3px solid var(--green);
+  }
+  .cleared-banner {
+    background: rgba(22,163,74,0.14);
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .hint-item {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--panel-alt);
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .hint-cmd {
+    color: var(--cmd-red);
+    font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+    font-weight: 600;
+  }
+  .env-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: var(--panel-alt);
+  }
+  .env-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--orange);
+  }
+  .obj-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 6px;
+    border-radius: 5px;
+  }
+  .obj-row:hover { background: rgba(2,132,199,0.06); }
+  .obj-name {
+    font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: underline dotted;
+  }
+  .obj-name.proven { color: var(--green); }
+  .obj-kind {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0 5px;
+  }
+  .sym-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .sym-btn {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .sym-btn:hover { border-color: var(--accent); }
+  .console-input-row {
+    display: flex;
+    gap: 8px;
+  }
+  .console-input-row input {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--panel-alt);
+    color: var(--text);
+    font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 13.5px;
+  }
+  .console-input-row input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .console-log {
+    max-height: 260px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .log-entry {
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: var(--panel-alt);
+    font-size: 13px;
+    border-left: 3px solid var(--accent);
+  }
+  .log-entry.err { border-left-color: var(--cmd-red); color: var(--cmd-red); }
+  .log-entry.ok  { border-left-color: var(--green); }
+  .popover {
+    position: fixed;
+    z-index: 50;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    padding: 8px;
+    display: none;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-width: 300px;
+  }
+  .loading-overlay {
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">&#9776;</button>
+<aside>
+  <div class="brand">
+    <span>Antigravity ITP</span>
+    <button class="btn" id="themeBtn">Dark</button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-title">Creative Mode</div>
+    <div class="theory-pills">
+      <button class="btn" onclick="startCreative('FOL')">FOL</button>
+      <button class="btn" onclick="startCreative('ZFC')">ZFC</button>
+      <button class="btn" onclick="startCreative('PA')">PA</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+      <button class="btn" onclick="saveProgramLocal()">Save Local</button>
+      <button class="btn" onclick="loadProgramLocal()">Load Local</button>
+      <a class="btn" href="level_viewer.html" target="_blank">Level Viewer</a>
+    </div>
+  </div>
+  <div class="nav-section" style="padding-bottom:6px;border-bottom:none;">
+    <div class="nav-title">Games (64 Levels)</div>
+  </div>
+  <div id="gamesNav"></div>
+</aside>
+
+<main>
+  <div id="statusBanner" class="loading-overlay">Loading WebAssembly theorem prover engine...</div>
+  <div id="workspace" style="display:none;flex-direction:column;gap:14px;">
+    <div class="topbar">
+      <div>
+        <div id="subtitle" style="font-size:12px;color:var(--muted);"></div>
+        <h1 id="pageTitle">Creative Mode</h1>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="badge" id="theoryBadge">ZFC</span>
+        <button class="btn" id="undoBtn" onclick="execCmd('undo')">Undo</button>
+        <button class="btn" id="redoBtn" onclick="execCmd('redo')">Redo</button>
+        <button class="btn" onclick="execCmd('help')">Help</button>
+      </div>
+    </div>
+
+    <div id="clearedBanner" class="cleared-banner" style="display:none;">
+      <span>Congratulations! Level Cleared!</span>
+      <button class="btn btn-primary" id="nextLevelBtn" onclick="goNextLevel()">Next Level &rarr;</button>
+    </div>
+
+    <div id="goalsCard" class="card" style="display:none;">
+      <h2>Level Goals</h2>
+      <div id="goalsList"></div>
+    </div>
+
+    <div id="hintsCard" class="card" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;" id="hintsHeader">Hints</h2>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" onclick="showNextHint()">Next Hint</button>
+          <button class="btn" onclick="showAllHints()">Show All</button>
+        </div>
+      </div>
+      <div id="hintsList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Environment Stack <span style="font-weight:400;text-transform:none;">(click any symbol name for quick actions)</span></h2>
+      <div id="envStack"></div>
+    </div>
+
+    <div class="card">
+      <h2>Console</h2>
+      <div class="sym-bar" id="symBar"></div>
+      <div class="console-input-row">
+        <input type="text" id="cmdInput" list="cmdSuggestions" placeholder="Type command (e.g. cv x, def_r goal x = x, ua goal E1)..." autocomplete="off">
+        <datalist id="cmdSuggestions"></datalist>
+        <button class="btn btn-primary" onclick="submitCmd()">Run</button>
+      </div>
+      <div class="console-log" id="consoleLog"></div>
+    </div>
+  </div>
+</main>
+
+<div class="popover" id="objPopover"></div>
+
+<script src="itp.js"></script>
+<script>
+const SYMBOLS = ["∀","∃","¬","∧","∨","⇒","⇔","∈","⊥","⊤","ε","ι","⊆","∅","⋃","≠","≤","⋅"];
+const COMMANDS = [
+  "cv","cpv","cpt","cpu","cpf","cdv","cdt","cdu","cdf","cR",
+  "def_f","def_r","ua","ir","apply","apply2","apply3","epsilon","iota",
+  "fold","is","st","cb","ca","cnf","dnf","auto","search",
+  "simp_l","simp_r","mission","contra","exit","intro","neg+","neg-",
+  "and","or","split","iff","left","right","imply","df","do","reorganise",
+  "priority","occ","print","state","undo","redo","help"
+];
+const GAME_LABELS = {
+  basics_of_itp: "Basics of ITP",
+  advanced_repl_commands: "Advanced REPL Commands",
+  natural_number_game: "Natural Number Game",
+  set_theory: "Set Theory"
+};
+
+let ITP = null;
+let catalog = [];
+let activeGame = null;
+let activeLevelNum = 0;
+let activeHints = [];
+let shownHintCount = 1;
+let cmdHistory = [];
+let cmdHistPos = 0;
+
+function escHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+let pairCounter = 0;
+function colorizeExpr(str) {
+  const stack = [];
+  let out = "";
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === "(" || ch === "{" || ch === "[") {
+      const depth = stack.length;
+      const pid = ++pairCounter;
+      stack.push({ depth, pid });
+      out += `<span class="depth-${depth % 6}"><span class="paren" data-pair="${pid}">${escHtml(ch)}</span>`;
+    } else if (ch === ")" || ch === "}" || ch === "]") {
+      if (stack.length) {
+        const top = stack.pop();
+        out += `<span class="paren" data-pair="${top.pid}">${escHtml(ch)}</span></span>`;
+      } else {
+        out += `<span class="paren depth-0">${escHtml(ch)}</span>`;
+      }
+    } else {
+      out += escHtml(ch);
+    }
+  }
+  while (stack.length) { stack.pop(); out += "</span>"; }
+  return out;
+}
+
+function formatHint(h) {
+  return escHtml(h).replace(/'([^']+)'/g, (_, inner) => {
+    const raw = inner.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
+    return `'<span class="hint-cmd">${colorizeExpr(raw)}</span>'`;
+  });
+}
+
+function renderCatalog() {
+  const nav = document.getElementById("gamesNav");
+  nav.innerHTML = catalog.map((g, gi) => `
+    <div class="game-group ${g.id === activeGame ? "open" : ""}" id="gg-${gi}">
+      <div class="game-header" onclick="document.getElementById('gg-${gi}').classList.toggle('open')">
+        <span>${escHtml(GAME_LABELS[g.id] || g.id)}</span>
+        <span>${g.levels.length}</span>
+      </div>
+      <div class="level-list">
+        ${g.levels.map(lv => `
+          <div class="level-item ${g.id === activeGame && lv.num === activeLevelNum ? "active" : ""}"
+               onclick="startLevel('${escHtml(g.id)}', ${lv.num})">
+            ${escHtml(lv.title)}
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderState(st) {
+  document.getElementById("theoryBadge").textContent = st.theory;
+  document.getElementById("undoBtn").disabled = !st.can_undo;
+  document.getElementById("redoBtn").disabled = !st.can_redo;
+  document.getElementById("clearedBanner").style.display = st.cleared ? "flex" : "none";
+
+  const stackEl = document.getElementById("envStack");
+  stackEl.innerHTML = st.env_stack.map(frame => `
+    <div class="env-box">
+      <div class="env-header">
+        <span>Environment ${frame.index}${frame.index === 0 ? " (Root)" : ""}</span>
+        ${frame.target ? `<span class="expr" style="color:var(--text);">Target: <strong>${escHtml(frame.target)}</strong>${frame.target_def ? " := " + colorizeExpr(frame.target_def) : ""}</span>` : ""}
+      </div>
+      ${frame.objects.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No user objects yet.</div>` :
+        frame.objects.map(obj => {
+          const rhs = obj.definition ? colorizeExpr(obj.definition) : (obj.signature ? colorizeExpr(obj.signature) : "");
+          return `
+            <div class="obj-row">
+              <span class="obj-name ${obj.is_proven ? "proven" : ""}"
+                    onclick="openObjPopover(event, '${escHtml(obj.name)}', ${obj.is_formula}, ${obj.is_proven}, ${frame.index > 0})">
+                ${escHtml(obj.name)}
+              </span>
+              <span class="obj-kind">${escHtml(obj.kind)}${obj.is_proven ? " ✓" : ""}</span>
+              ${rhs ? `<span class="expr">:= ${rhs}</span>` : ""}
+            </div>
+          `;
+        }).join("")
+      }
+    </div>
+  `).join("");
+}
+
+function appendLog(cmd, text, isErr) {
+  const log = document.getElementById("consoleLog");
+  const div = document.createElement("div");
+  div.className = "log-entry " + (isErr ? "err" : "ok");
+  div.innerHTML = `<div class="expr"><strong>&gt; ${escHtml(cmd)}</strong></div>` +
+                  (text ? `<pre class="expr" style="margin:4px 0 0 0;white-space:pre-wrap;">${colorizeExpr(text)}</pre>` : "");
+  log.prepend(div);
+}
+
+function startCreative(theory) {
+  const res = JSON.parse(ITP.init_creative(theory));
+  activeGame = null;
+  activeLevelNum = 0;
+  activeHints = [];
+  document.getElementById("goalsCard").style.display = "none";
+  document.getElementById("hintsCard").style.display = "none";
+  document.getElementById("subtitle").textContent = "Creative Workspace";
+  document.getElementById("pageTitle").textContent = `Creative Mode (${theory})`;
+  document.getElementById("consoleLog").innerHTML = "";
+  renderCatalog();
+  if (res.ok) renderState(res.state);
+  else appendLog("init " + theory, res.error, true);
+}
+
+function startLevel(gameId, levelNum) {
+  const res = JSON.parse(ITP.load_game_level(gameId, levelNum));
+  if (!res.ok) { appendLog(`load ${gameId} ${levelNum}`, res.error, true); return; }
+  activeGame = gameId;
+  activeLevelNum = levelNum;
+  activeHints = res.hints || [];
+  shownHintCount = Math.min(1, activeHints.length);
+
+  document.getElementById("subtitle").textContent = GAME_LABELS[gameId] || gameId;
+  document.getElementById("pageTitle").textContent = res.title;
+  document.getElementById("consoleLog").innerHTML = "";
+
+  const goals = [
+    ...(res.goal_terms || []).map(t => `<div class="goal-item expr"><strong>Term:</strong> ${colorizeExpr(t)}</div>`),
+    ...(res.goal_formulas || []).map(f => `<div class="goal-item expr"><strong>Formula:</strong> ${colorizeExpr(f)}</div>`)
+  ];
+  document.getElementById("goalsCard").style.display = goals.length ? "block" : "none";
+  document.getElementById("goalsList").innerHTML = goals.join("");
+
+  renderHints();
+  renderCatalog();
+  renderState(res.state);
+}
+
+function renderHints() {
+  const card = document.getElementById("hintsCard");
+  if (!activeHints.length) { card.style.display = "none"; return; }
+  card.style.display = "block";
+  document.getElementById("hintsHeader").textContent = `Hints (${shownHintCount} / ${activeHints.length})`;
+  document.getElementById("hintsList").innerHTML = activeHints.slice(0, shownHintCount)
+    .map((h, i) => `<div class="hint-item">${i + 1}. ${formatHint(h)}</div>`).join("");
+}
+
+function showNextHint() {
+  if (shownHintCount < activeHints.length) { shownHintCount++; renderHints(); }
+}
+function showAllHints() {
+  shownHintCount = activeHints.length;
+  renderHints();
+}
+
+function goNextLevel() {
+  const g = catalog.find(x => x.id === activeGame);
+  if (g && activeLevelNum < g.levels.length) startLevel(activeGame, activeLevelNum + 1);
+}
+
+function execCmd(line) {
+  if (!line || !line.trim()) return;
+  const res = JSON.parse(ITP.run_cmd(line));
+  if (res.ok) {
+    appendLog(line, res.output || "OK", false);
+  } else {
+    appendLog(line, res.error || res.output || "Error", true);
+  }
+  if (res.state) renderState(res.state);
+}
+
+function submitCmd() {
+  const inp = document.getElementById("cmdInput");
+  const line = inp.value.trim();
+  if (!line) return;
+  cmdHistory.push(line);
+  cmdHistPos = cmdHistory.length;
+  inp.value = "";
+  execCmd(line);
+}
+
+function insertTextAtCursor(text) {
+  const inp = document.getElementById("cmdInput");
+  const s = inp.selectionStart ?? inp.value.length;
+  const e = inp.selectionEnd ?? inp.value.length;
+  inp.value = inp.value.slice(0, s) + text + inp.value.slice(e);
+  inp.focus();
+  inp.setSelectionRange(s + text.length, s + text.length);
+}
+
+function openObjPopover(ev, name, isFormula, isProven, inMission) {
+  ev.stopPropagation();
+  const pop = document.getElementById("objPopover");
+  const actions = [
+    ["Insert", () => insertTextAtCursor(name)],
+    ["print", () => execCmd(`print ${name}`)],
+    ["do", () => execCmd(`do ${name}`)]
+  ];
+  if (isFormula) {
+    if (!isProven) {
+      actions.push(["ua E1", () => execCmd(`ua ${name} E1`)]);
+      actions.push(["auto", () => execCmd(`auto ${name}`)]);
+      actions.push(["mission", () => execCmd(`mission ${name}`)]);
+    }
+    if (inMission) {
+      actions.push(["apply PC2", () => execCmd(`apply PC2 ${name}`)]);
+    }
+  }
+  pop.innerHTML = "";
+  actions.forEach(([label, fn]) => {
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = label;
+    b.onclick = () => { pop.style.display = "none"; fn(); };
+    pop.appendChild(b);
+  });
+  pop.style.left = Math.min(ev.clientX, window.innerWidth - 280) + "px";
+  pop.style.top = Math.min(ev.clientY + 8, window.innerHeight - 140) + "px";
+  pop.style.display = "flex";
+}
+
+function saveProgramLocal() {
+  const name = window.prompt("Save program locally under name:", "my_proof");
+  if (!name) return;
+  const res = JSON.parse(ITP.export_state_b64());
+  if (!res.ok) { alert("Save failed: " + res.error); return; }
+  localStorage.setItem("itp_prog_" + name, res.b64);
+  appendLog("save " + name, "Saved to browser localStorage.", false);
+}
+
+function loadProgramLocal() {
+  const keys = Object.keys(localStorage).filter(k => k.startsWith("itp_prog_")).map(k => k.slice(9));
+  const name = window.prompt("Saved local programs: " + (keys.join(", ") || "(none)") + "\nEnter name to load:");
+  if (!name) return;
+  const b64 = localStorage.getItem("itp_prog_" + name);
+  if (!b64) { alert("No saved program named '" + name + "'"); return; }
+  const res = JSON.parse(ITP.import_state_b64(b64));
+  if (!res.ok) { alert("Load failed: " + res.error); return; }
+  activeGame = null;
+  document.getElementById("goalsCard").style.display = "none";
+  document.getElementById("hintsCard").style.display = "none";
+  document.getElementById("pageTitle").textContent = "Loaded: " + name;
+  renderState(res.state);
+  appendLog("load " + name, "Loaded from browser localStorage.", false);
+}
+
+// Init UI chrome
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const isDark = document.body.classList.toggle("dark");
+  document.getElementById("themeBtn").textContent = isDark ? "Light" : "Dark";
+});
+document.getElementById("sidebarToggle").addEventListener("click", () => {
+  document.body.classList.toggle("sidebar-collapsed");
+});
+document.addEventListener("click", () => {
+  document.getElementById("objPopover").style.display = "none";
+});
+
+document.addEventListener("mouseover", e => {
+  const p = e.target.closest(".paren");
+  if (!p) return;
+  const pid = p.dataset.pair;
+  if (pid && pid !== "0") document.querySelectorAll(`.paren[data-pair="${pid}"]`).forEach(el => el.classList.add("hovered"));
+});
+document.addEventListener("mouseout", e => {
+  const p = e.target.closest(".paren");
+  if (!p) return;
+  const pid = p.dataset.pair;
+  if (pid && pid !== "0") document.querySelectorAll(`.paren[data-pair="${pid}"]`).forEach(el => el.classList.remove("hovered"));
+});
+
+const symBar = document.getElementById("symBar");
+SYMBOLS.forEach(sym => {
+  const b = document.createElement("button");
+  b.className = "sym-btn";
+  b.textContent = sym;
+  b.onclick = () => insertTextAtCursor(sym);
+  symBar.appendChild(b);
+});
+
+const dl = document.getElementById("cmdSuggestions");
+COMMANDS.forEach(c => {
+  const opt = document.createElement("option");
+  opt.value = c + " ";
+  dl.appendChild(opt);
+});
+
+document.getElementById("cmdInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); submitCmd(); }
+  else if (e.key === "ArrowUp") {
+    if (cmdHistPos > 0) { cmdHistPos--; e.target.value = cmdHistory[cmdHistPos]; }
+    e.preventDefault();
+  } else if (e.key === "ArrowDown") {
+    if (cmdHistPos < cmdHistory.length - 1) { cmdHistPos++; e.target.value = cmdHistory[cmdHistPos]; }
+    else { cmdHistPos = cmdHistory.length; e.target.value = ""; }
+    e.preventDefault();
+  }
+});
+
+// Boot WebAssembly module
+if (window.location.protocol === "file:") {
+  document.getElementById("statusBanner").innerHTML =
+    "Browsers block WebAssembly <code>fetch()</code> over <code>file://</code>. Run <code>python3 -m http.server 8000 --directory docs</code> locally and open <code>http://localhost:8000</code>, or open via GitHub Pages.";
+} else {
+  createITPModule().then(mod => {
+    ITP = mod;
+    catalog = JSON.parse(ITP.get_games_catalog());
+    document.getElementById("statusBanner").style.display = "none";
+    document.getElementById("workspace").style.display = "flex";
+    startCreative("ZFC");
+  }).catch(err => {
+    document.getElementById("statusBanner").textContent = "Failed to load WASM engine: " + err;
+  });
+}
+</script>
+</body>
+</html>

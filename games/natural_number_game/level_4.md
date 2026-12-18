@@ -1,0 +1,80 @@
+# Level 4: Every Number Is 0 or a Successor
+
+## Theory: PA
+
+## Initial State
+```zfcstate
+WkZDMQIAAAACBgAAAAAAAAACAAAAAAAAAFBGBQAAAAAAAAABAAAAAAAAAEYEAAAAAAAAAAEAAAAAAAAAVgMAAAAAAAAAAQAAAAAAAABVAgAAAAAAAAABAAAAAAAAAFQBAAAAAAAAAAEAAAAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAEAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAUAAAAAAAAAAAAAAAAAAwAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAwAAAAAAAAAAAAAAAAAEAAAAAAAAAAEAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAAAAAAAAAUAAAAAAAAAAQAAAAAAAAADAAAAAAAAAAYAAAAAAAAAAQAAAAAAAAAHAAAAAAAAAAAAAAAAAAYAAAAAAAAAAQAAAAAAAAADAAAAAAAAAAgAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAAAAAAAAAcAAAAAAAAAAQAAAAAAAAADAAAAAAAAAAkAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAAAAAAAAAgAAAAAAAAABAAAAAAAAAACAAAAAAAAAAoAAAAAAAAABAAAAAAAAAAAAAAAAAAJAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAwAAAAAAAAABAAAAAAAAAAAAAAAAAAKAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAsAAAAAAAAABAAAAAAAAAAAAAAAAAALAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAA0AAAAAAAAABAAAAAAAAAAAAAAAAAAMAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAAANAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAGAAAAAAAAAAQAAAAAAAAABwAAAAAAAAAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAPAAAAAAAAAAMAAAAAAAAABAAAAAAAAAAAAAAAAAAPAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAQAAAAAAAAAAMAAAAAAAAABAAAAAAAAAAAAAAAAAAQAAAAAAAAAAQAAAAAAAAAAQAAAAAAAAASAAAAAAAAAAAAAAAAABEAAAAAAAAABAAAAAAAAAABAAAAAAAAABEAAAAAAAAAAAAAAAAAEgAAAAAAAAAEAAAAAAAAAAMAAAAAAAAAAQAAAAAAAAATAAAAAAAAAAEAAAAAAAAAAAAAAAAAEwAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABgAAAAAAAAAFAAAAAAAAAAcAAAAAAAAAAAAAAAAAFAAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABQAAAAAAAAALAAAAAAAAAAUAAAAAAAAAAAAAAAAAFQAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABQAAAAAAAAAMAAAAAAAAAAUAAAAAAAAAAAAAAAAAFgAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABQAAAAAAAAANAAAAAAAAAAUAAAAAAAAAAAAAAAAAFwAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABQAAAAAAAAAOAAAAAAAAAAUAAAAAAAAAAAAAAAAAGAAAAAAAAAAFAAAAAAAAAAIAAAAAAAAACgAAAAAAAAAFAAAAAAAAAAAAAAAAABkAAAAAAAAABQAAAAAAAAABAAAAAAAAABIAAAAAAAAAAAAAAAAAGgAAAAAAAAAFAAAAAAAAAAEAAAAAAAAAEQAAAAAAAAAAAAAAAAAbAAAAAAAAAAEAAAAAAAAAAQAAAAAAAAAVAAAAAAAAAAAAAAAAABwAAAAAAAAAAQAAAAAAAAACAAAAAAAAABQAAAAAAAAAAQAAAAAAAAAAAAAAAAAWAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABQFwAAAAAAAAAAAAEAAAAAAAAAAQAAAAAAAABUFwAAAAAAAAAAAAIAAAAAAAAAAQAAAAAAAABVFwAAAAAAAAAAAAMAAAAAAAAAAQAAAAAAAABWFwAAAAAAAAAAAAQAAAAAAAAAAQAAAAAAAABGFwAAAAAAAAAAAAUAAAAAAAAAAgAAAAAAAABQRhcAAAAAAAAAAAAGAAAAAAAAAAEAAAAAAAAAKBYAAAAAAAAAAAAHAAAAAAAAAAEAAAAAAAAAKRYAAAAAAAAAAAAIAAAAAAAAAAIAAAAAAAAAzrUWAAAAAAAAAAAACQAAAAAAAAACAAAAAAAAAM65FgAAAAAAAAAAAAoAAAAAAAAAAgAAAAAAAADCrBYAAAAAAAAAAAALAAAAAAAAAAMAAAAAAAAA4oinFgAAAAAAAAAAAAwAAAAAAAAAAwAAAAAAAADiiKgWAAAAAAAAAAAADQAAAAAAAAADAAAAAAAAAOKHkhYAAAAAAAAAAAAOAAAAAAAAAAMAAAAAAAAA4oeUFgAAAAAAAAAAAA8AAAAAAAAAAwAAAAAAAADiiIAWAAAAAAAAAAAAEAAAAAAAAAADAAAAAAAAAOKIgxYAAAAAAAAAAAARAAAAAAAAAAMAAAAAAAAA4oqlFgAAAAAAAAAAABIAAAAAAAAAAwAAAAAAAADiiqQWAAAAAAAAAAAAEwAAAAAAAAABAAAAAAAAAD0WAAAAAAAAAAAAFAAAAAAAAAABAAAAAAAAAFMWAAAAAAAAAAAAFQAAAAAAAAABAAAAAAAAADAAAAAAAAAAAAAAAQAAAAAAAAAWAAAAAAAAAB0AAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+```
+
+## Preloaded Environment
+```text
+Environment 0 (root)
+```
+
+## Goal Formulas
+- ∀ x ( x = 0 ∨ ∃ y ( x = S y ) )
+
+## Allowed Commands
+- cv, def_r, ua, ir, apply
+
+## Allowed Axioms
+- E1, Q2, PA_ind
+
+## Allowed Rules
+- PC, PC1, PC2, QR1
+
+## Hints
+1. Level 4: One Plus One is Two Welcome to Level 4! Here we will prove that '1 + 1 = 2'.
+2. To do this, we will introduce the two fundamental axioms of addition: - 'add_base': 'x + 0 = x' (Adding zero leaves a number unchanged). - 'add_induction': 'x + S y = S(x + y)' (Adding a successor is the successor of the sum).
+3. Both of these axioms can be instantiated with any exact terms by writing the structural formula and using the 'apply' command.
+4. Declare natural variable(s) with 'cv x y'.
+5. Define formula/relation macro with 'def_r z0 0 = 0'.
+6. Prove using axiom with 'ua z0 E1'.
+7. Define formula/relation macro with 'def_r base 0 = 0 ∨ ∃ y ( 0 = S y )'.
+8. Prove using inference rule with 'ir base PC2 z0'.
+9. Define formula/relation macro with 'def_r sx_eq S x = S x'.
+10. Prove using axiom with 'ua sx_eq E1'.
+11. Define formula/relation macro with 'def_r q2 S x = S x ⇒ ∃ y ( S x = S y )'.
+12. Prove using axiom with 'ua q2 Q2'.
+13. Define formula/relation macro with 'def_r ex_sx ∃ y ( S x = S y )'.
+14. Prove using inference rule with 'ir ex_sx PC2 sx_eq q2'.
+15. Define formula/relation macro with 'def_r step ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) )'.
+16. Prove using inference rule with 'ir step PC2 ex_sx'.
+17. Define formula/relation macro with 'def_r qr_in 0 = 0 ⇒ ( ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) ) )'.
+18. Prove using inference rule with 'ir qr_in PC2 step'.
+19. Define formula/relation macro with 'def_r qr_all 0 = 0 ⇒ ∀ x ( ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) ) )'.
+20. Prove using inference rule with 'ir qr_all QR1 qr_in'.
+21. Define formula/relation macro with 'def_r all_step ∀ x ( ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) ) )'.
+22. Prove using inference rule with 'ir all_step PC2 z0 qr_all'.
+23. Define formula/relation macro with 'def_r ind ( ( 0 = 0 ∨ ∃ y ( 0 = S y ) ) ∧ ∀ x ( ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) ) ) ) ⇒ ∀ x ( x = 0 ∨ ∃ y ( x = S y ) )'.
+24. Prove using axiom with 'ua ind PA_ind'.
+25. Define formula/relation macro with 'def_r goal ∀ x ( x = 0 ∨ ∃ y ( x = S y ) )'.
+26. Prove using inference rule with 'ir goal PC2 base all_step ind'.
+
+## Walkthrough
+```itp
+cv x y
+def_r z0 0 = 0
+ua z0 E1
+def_r base 0 = 0 ∨ ∃ y ( 0 = S y )
+ir base PC2 z0
+def_r sx_eq S x = S x
+ua sx_eq E1
+def_r q2 S x = S x ⇒ ∃ y ( S x = S y )
+ua q2 Q2
+def_r ex_sx ∃ y ( S x = S y )
+ir ex_sx PC2 sx_eq q2
+def_r step ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) )
+ir step PC2 ex_sx
+def_r qr_in 0 = 0 ⇒ ( ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) ) )
+ir qr_in PC2 step
+def_r qr_all 0 = 0 ⇒ ∀ x ( ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) ) )
+ir qr_all QR1 qr_in
+def_r all_step ∀ x ( ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) ) )
+ir all_step PC2 z0 qr_all
+def_r ind ( ( 0 = 0 ∨ ∃ y ( 0 = S y ) ) ∧ ∀ x ( ( x = 0 ∨ ∃ y ( x = S y ) ) ⇒ ( S x = 0 ∨ ∃ y ( S x = S y ) ) ) ) ⇒ ∀ x ( x = 0 ∨ ∃ y ( x = S y ) )
+ua ind PA_ind
+def_r goal ∀ x ( x = 0 ∨ ∃ y ( x = S y ) )
+ir goal PC2 base all_step ind
+```

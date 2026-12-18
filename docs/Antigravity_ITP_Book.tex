@@ -1,0 +1,516 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[a4paper,margin=0.9in,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    urlcolor=teal!60!black,
+    pdftitle={Antigravity ITP: Architecture and Low-Level Design of a Holistic ZFC Interactive Theorem Prover},
+    pdfauthor={Antigravity Architecture Team}
+}
+
+% Colors
+\definecolor{PrimaryNavy}{HTML}{1E3A5F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{RationaleBg}{HTML}{EFF6FF}
+\definecolor{RationaleBorder}{HTML}{2563EB}
+\definecolor{WarnBg}{HTML}{FEF3C7}
+\definecolor{WarnBorder}{HTML}{D97706}
+\definecolor{CodeBg}{HTML}{F3F4F6}
+
+% Callout boxes
+\tcbuselibrary{breakable,skins}
+\newtcolorbox{rationale}[1][Design Rationale — Why We Designed It This Way]{
+    enhanced,
+    breakable,
+    colback=RationaleBg,
+    colframe=RationaleBorder,
+    boxrule=0.8pt,
+    leftrule=3.5pt,
+    arc=3pt,
+    fonttitle=\bfseries\small,
+    title={#1}
+}
+
+\newtcolorbox{invariantbox}[1][Key Invariant / Edge-Case Guard]{
+    enhanced,
+    breakable,
+    colback=WarnBg,
+    colframe=WarnBorder,
+    boxrule=0.8pt,
+    leftrule=3.5pt,
+    arc=3pt,
+    fonttitle=\bfseries\small,
+    title={#1}
+}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{gray}{\leftmark}}
+\fancyhead[R]{\small\textcolor{gray}{Antigravity ITP — ZFC Theorem Prover}}
+\fancyfoot[C]{\thepage}
+
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
+
+\begin{document}
+
+% =========================================================================
+% TITLE PAGE
+% =========================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.8cm}
+    {\small\textsc{\textcolor{TealAccent}{Architectural Monograph \& Low-Level Design Guide}}\par}
+    \vspace{0.6cm}
+    {\Huge\bfseries\textcolor{PrimaryNavy}{Antigravity ITP}\par}
+    \vspace{0.4cm}
+    {\Large\itshape Designing a Holistic, Beginner-Friendly Interactive Theorem Prover in ZFC from First Principles\par}
+    \vspace{1.2cm}
+    \begin{tcolorbox}[colback=RationaleBg,colframe=PrimaryNavy,width=0.88\textwidth,arc=4pt]
+        \textbf{How to Read This Book}\\[4pt]
+        This book explains the entire project from scratch in \textbf{five progressive layers}—moving from high-level motivation and user capabilities down to the exact C++ data structures, parsing algorithms, logical verification rules, automated theorem proving, and undo/redo persistence. Every architectural choice includes the \emph{motivation and rationale} behind why it was designed that way.
+    \end{tcolorbox}
+    \vfill
+    {\large Target Language: \textbf{C++} \quad|\quad Foundation: \textbf{First-Order ZFC Set Theory}\par}
+    \vspace{0.3cm}
+    {\normalsize December 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% =========================================================================
+% LAYER 1: THE BIG PICTURE
+% =========================================================================
+\part{Layer 1: The Big Picture — Motivation, Goals \& Capabilities}
+
+\chapter{Why Build a New ZFC Theorem Prover?}
+
+\section{The Educational Gap in Existing Provers}
+Modern proof assistants such as Lean are extraordinarily powerful for formalizing research-level mathematics and physics. However, for a pure mathematics undergraduate or a teacher introducing proofs for the first time, existing tools often feel alien:
+\begin{itemize}
+    \item They force learners to think in terms of dependent type theory, coercions, and tactic plumbing rather than how a mathematician naturally reasons on paper.
+    \item Traditional classroom pedagogy separates ``writing an informal proof on paper'' from ``verifying every step rigorously''.
+\end{itemize}
+
+The objective of \textbf{Antigravity ITP} is to revolutionize pure mathematics learning and teaching by building a holistic Interactive Theorem Prover (ITP) grounded in standard \textbf{First-Order Zermelo--Fraenkel Set Theory with Choice (ZFC)}—supporting natural, customizable mathematical notation, intuitive proof structuring, and automated assistance.
+
+\section{Why Architecture \& LLD First?}
+This project was restarted three times previously (in C++, Python + Streamlit, and C++ again). Each earlier attempt collapsed after reaching several thousand lines because:
+\begin{enumerate}
+    \item Components became tightly coupled: adding one new feature meant reasoning about every other component in the codebase.
+    \item Parsing, user notation, proof verification, and UI concerns leaked into one another.
+\end{enumerate}
+
+\begin{rationale}[Why Strict SOLID Principles and Zero-Code LLD First?]
+Instead of jumping straight into coding, the entire terminal edition was designed from first principles using \textbf{SOLID} principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion). Once the C++ core is built and verified via the terminal REPL, a future \textbf{Website / Web UI} can be layered on top without rewriting a single line of mathematical logic—because every prompt, color formatter, and persistence adapter sits behind abstract interfaces.
+\end{rationale}
+
+\chapter{What the System Can Do (Feature Overview)}
+
+At a high level, the terminal edition runs as an interactive \textbf{Read--Eval--Print Loop (REPL)} supporting \textbf{53 commands} across seven capability areas:
+
+\begin{enumerate}
+    \item \textbf{Dynamic Mathematical Language:} Users can define variables, constants, functions, relations, macros, and abstract schemas using arbitrary notation—prefix, infix, postfix, mixfix, and multi-byte Unicode symbols ($\forall, \exists, \varepsilon, \iota, \neg, \land, \lor, \Rightarrow, \Leftrightarrow, \top, \bot, \in$)—and even variadic patterns like finite sets $\{x_1, \dots, x_n\}$.
+    \item \textbf{Scoped Proof Environments:} A vector-backed stack of environments lets users open sub-proofs (\code{mission}), proofs by contradiction (\code{contra}), conjunction splits (\code{split}), and implication assumptions (\code{imply}), automatically closing and promoting proven goals when a target formula is discharged.
+    \item \textbf{Logical \& ZFC Verification:} Users prove theorems step-by-step using logical equality/quantifier axioms (\code{E1}--\code{E3}, \code{Q1}--\code{Q2}), propositional tautology checkers (\code{PC1} truth tables, \code{PC2} Gentzen sequent calculus), Hilbert's $\varepsilon$ and Russell's $\iota$ operators, and all 9 ZFC axioms/schemas.
+    \item \textbf{Symbolic Manipulation:} Macro expansion (\code{fold}), schema instantiation (\code{is}), capture-checked variable/term substitution (\code{st}, \code{cb}, \code{ca}), equational rewriting (\code{simp\_l}, \code{simp\_r}), and Prenex CNF/DNF conversion (\code{cnf}, \code{dnf}).
+    \item \textbf{Automated Theorem Proving:} Built-in \code{auto} goal decomposition plus time/step-bounded \textbf{Resolution Refutation} (\code{rr}) and \textbf{Paramodulation} (\code{rrp}) via Skolemization and Robinson's Most General Unifier (MGU).
+    \item \textbf{Rich Visual Inspection:} Bracket-depth colorized single-line printing, generic 2D parse-tree visualization colored by height-from-leaf (\code{print}), and full environment-stack inspection (\code{state}).
+    \item \textbf{Full Reversibility \& Persistence:} Unlimited \code{undo}/\code{redo} backed by dual recycle bins and disk swapping (\code{swap}/\code{restore}), plus lossless binary state snapshots (\code{save}/\code{load}) and replayable command histories (\code{save\_h}/\code{load\_h}).
+\end{enumerate}
+
+% =========================================================================
+% LAYER 2: SYSTEM ARCHITECTURE & PIPELINE
+% =========================================================================
+\part{Layer 2: System Architecture \& End-to-End Pipeline}
+
+\chapter{Module Boundaries \& Compile-Time Dependency DAG}
+
+To eliminate ``spaghetti dependencies'' permanently, the codebase is partitioned into 8 CMake targets arranged as a strict Directed Acyclic Graph (DAG). Each module exposes only public interfaces in \code{include/} and hides implementations in \code{src/}, so the C++ compiler itself rejects any illegal cross-module dependency.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.1cm,
+    mod/.style={draw=PrimaryNavy, fill=RationaleBg, rounded corners=4pt, minimum width=3.1cm, minimum height=0.85cm, align=center, font=\small\bfseries},
+    arr/.style={-{Stealth[length=2.5mm]}, thick, color=PrimaryNavy!80!black}
+]
+    \node[mod] (repl) {\code{itp\_cli}\\{\scriptsize REPL, ANSI Colors, File I/O}};
+    \node[mod, below=of repl] (cmd) {\code{itp\_commands}\\{\scriptsize 53 Commands, Undo/Redo, Bins}};
+    \node[mod, below left=0.9cm and 1.4cm of cmd] (prover) {\code{itp\_prover}\\{\scriptsize FOL, ZFC, ATP, Auto}};
+    \node[mod, below=0.9cm of cmd] (exp) {\code{itp\_expander}\\{\scriptsize Macros \& Schemas}};
+    \node[mod, below right=0.9cm and 1.4cm of cmd] (parser) {\code{itp\_parser}\\{\scriptsize Tokenizer, Lexer, Earley}};
+    \node[mod, below=0.9cm of exp] (ops) {\code{itp\_ast\_ops}\\{\scriptsize Visitors, Vars, Subst, Print}};
+    \node[mod, below left=0.9cm and 0.6cm of ops] (env) {\code{itp\_env}\\{\scriptsize EnvStack, Symbol/Grammar Tables}};
+    \node[mod, below=0.9cm of env] (ast) {\code{itp\_ast}\\{\scriptsize Node, InternalNode, Skolem, LeafNode}};
+
+    \draw[arr] (repl) -- (cmd);
+    \draw[arr] (cmd) -- (prover);
+    \draw[arr] (cmd) -- (exp);
+    \draw[arr] (cmd) -- (parser);
+    \draw[arr] (cmd) -- (ops);
+    \draw[arr] (prover) -- (ops);
+    \draw[arr] (prover) -- (env);
+    \draw[arr] (exp) -- (ops);
+    \draw[arr] (exp) -- (env);
+    \draw[arr] (parser) -- (env);
+    \draw[arr] (parser) -- (ast);
+    \draw[arr] (ops) -- (env);
+    \draw[arr] (ops) -- (ast);
+    \draw[arr] (env) -- (ast);
+\end{tikzpicture}
+\caption{Strict Compile-Time Dependency DAG Across the 8 CMake Targets}
+\end{figure}
+
+\begin{rationale}[How This DAG Enforces SOLID]
+\begin{itemize}
+    \item \textbf{Single Responsibility (SRP):} \code{itp\_ast} is pure tree data; \code{itp\_env} owns scoped tables; \code{itp\_parser} parses; \code{itp\_prover} checks proofs.
+    \item \textbf{Interface Segregation (ISP):} The parser reads grammar rules via \code{IGrammarReader} without seeing proof lists; the prover reads symbols via \code{IEnvironmentReader} without knowing anything about the REPL.
+    \item \textbf{Open/Closed (OCP):} Commands (\code{ICommandHandler}), axioms (\code{IAxiom}), inference rules (\code{IInferenceRule}), and AST operations (\code{INodeVisitor}) register against abstract interfaces.
+    \item \textbf{Dependency Inversion (DIP):} \code{itp\_commands} and \code{itp\_expander} never call \code{std::cin}/\code{std::cout}; they invoke \code{IUserPromptService}, \code{IColorFormatter}, \code{IStatePersistence}, and \code{ISwapStorage} implemented by \code{itp\_cli} (and later by a Web backend).
+\end{itemize}
+\end{rationale}
+
+\chapter{The End-to-End Pipeline: From Keystroke to Proof}
+
+Every line typed into the REPL flows through a deterministic pipeline:
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    box/.style={draw=TealAccent, fill=white, rounded corners=3pt, text width=11.5cm, align=left, inner sep=6pt, font=\small},
+    arr/.style={-{Stealth[length=2mm]}, thick, color=TealAccent}
+]
+    \node[box] (s1) {\textbf{1. UTF-8 Word \& Symbol Splitter:} Keeps \code{[a-zA-Z0-9\_]+} grouped; discards spaces/tabs; splits every special ASCII char and every multi-byte Unicode char into its own token.};
+    \node[box, below=of s1] (s2) {\textbf{2. CommandRegistry \& SyntaxPattern Matcher:} Matches \code{tokens[0]} and disambiguates \code{Simple}, quoted \code{Name}, and unquoted \code{Definition} slots.};
+    \node[box, below=of s2] (s3) {\textbf{3. Dual-Mode Lexer:} \code{Name} mode auto-registers new terminal words and adds a CFG rule; \code{Definition} mode throws \code{"undefined primitive"} on any unknown word.};
+    \node[box, below=of s3] (s4) {\textbf{4. Aycock--Horspool Earley Parser:} Parses tokens against \code{GlobalGrammarTable}, resolving ambiguity by highest rule priority (broken deeper) and longest left operand.};
+    \node[box, below=of s4] (s5) {\textbf{5. Unified \code{Node} Tree:} Produces an \code{InternalNode}/\code{LeafNode} AST (either a concrete formula/term or a macro template containing placeholders).};
+    \node[box, below=of s5] (s6) {\textbf{6. Execution, Proving \& Reversibility:} Updates \code{EnvironmentStack}, checks ZFC/FOL rules, clears \code{TempRecycleBin}, records \code{CommandHistory} (\code{cursor++}), and logs to \code{ProofLog}.};
+
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+    \draw[arr] (s4) -- (s5);
+    \draw[arr] (s5) -- (s6);
+\end{tikzpicture}
+\caption{End-to-End REPL Processing Pipeline}
+\end{figure}
+
+% =========================================================================
+% LAYER 3: DATA STRUCTURES & PARSING
+% =========================================================================
+\part{Layer 3: Core Data Structures, Environments \& Parsing}
+
+\chapter{The Unified \code{Node} AST \& Its Design Evolution}
+
+\section{Class Hierarchy}
+Rather than maintaining two parallel AST hierarchies (one for the user's High-Level Language and another for the prover's Low-Level ZFC Language), the entire system shares \textbf{one unified \code{Node} tree}:
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    cls/.style={draw=PrimaryNavy, fill=white, rounded corners=2pt, align=left, font=\small, inner sep=5pt},
+    inh/.style={-{Triangle[open,length=3mm]}, thick, color=PrimaryNavy}
+]
+    \node[cls] (node) at (0,0) {\begin{tabular}{@{}l@{}}\textbf{\textit{Node}} (abstract)\\\hline \code{- RuleId ruleId}\\\code{+ accept(INodeVisitor)}\\\code{+ copy() : Node*}\\\code{+ operator<(Node) : bool}\end{tabular}};
+    \node[cls] (internal) at (-4.3,-2.9) {\begin{tabular}{@{}l@{}}\textbf{InternalNode}\\\hline \code{- vector<Node*> children}\\\code{- InternalType type}\\{\scriptsize (\code{Term, FirstOrderFormula,}}\\{\scriptsize \code{PropFormula, RepetitionPlaceholder})}\end{tabular}};
+    \node[cls] (skolem) at (3.5,-2.5) {\textbf{\textit{Skolem}} (abstract)};
+    \node[cls] (leaf) at (1.3,-5.0) {\begin{tabular}{@{}l@{}}\textbf{LeafNode}\\\hline \code{- SymbolId symbolId}\\{\scriptsize (\code{SymbolKind} via \code{SymbolId})}\end{tabular}};
+    \node[cls] (skfn) at (6.0,-5.0) {\begin{tabular}{@{}l@{}}\textbf{SkolemFunction}\\\hline \code{- vector<Node*> args}\\{\scriptsize (inherited \code{ruleId} = Skolem ID)}\end{tabular}};
+
+    \draw[inh] (internal.north) -- ++(0,0.4) -| (node.south);
+    \draw[inh] (skolem.north) -- ++(0,0.4) -| (node.south);
+    \draw[inh] (leaf.north) -- ++(0,0.4) -| (skolem.south);
+    \draw[inh] (skfn.north) -- ++(0,0.4) -| (skolem.south);
+\end{tikzpicture}
+\caption{Unified AST Class Hierarchy}
+\end{figure}
+
+\begin{rationale}[Why This Exact Hierarchy?]
+\begin{enumerate}
+    \item \textbf{Why unify High-Level and Low-Level ASTs?} Initially, the design had a separate \code{ParseTree} and a separate \code{LowLevelNode} AST with a translator between them. We realized the parse tree \emph{already} encodes terms, formulas, and production rules directly—removing the second AST eliminated redundant classes and translation bugs.
+    \item \textbf{Why \code{InternalNode} and \code{LeafNode} instead of 4 subclasses?} Earlier we had \code{SymbolNode}, \code{TermNode}, \code{FormulaNode}, and \code{PropFormulaNode}. Merging the three composite nodes into \code{InternalNode} + an \code{InternalType} enum eliminated duplicated \code{children} vectors.
+    \item \textbf{Why NO separate \code{PlaceholderNode} class?} When we tried adding a \code{PlaceholderNode} subclass, we realized Earley still needs CFG rules like \code{T -> t1} to parse \code{t1 + t2} using \code{T -> T + T}. Adding the 8 non-repetition placeholder types directly to \code{SymbolKind} and \code{RepetitionPlaceholder} to \code{InternalType} requires zero new node classes, lets Earley parse definitions out of the box, and turns \code{DefinitionExpander} into pure subtree replacement with \emph{zero parentheses insertion}.
+    \item \textbf{Why \code{LeafNode} stores only \code{SymbolId} (no \code{LeafType} field):} Caching \code{SymbolKind} inside every leaf duplicates data and risks staleness. Storing only \code{SymbolId} shrinks memory and gives $O(1)$ equality checks via \code{GlobalSymbolTable}.
+    \item \textbf{Why \code{Skolem} is the parent of \code{LeafNode} and \code{SkolemFunction}:} Skolemization generates \code{SkolemFunction} nodes whose arguments can be variables (\code{LeafNode}), nested \code{SkolemFunction}s, or compound terms after MGU unification (\code{vector<Node*>}). Inheriting \code{ruleId} from \code{Node} gives each Skolem function an automatic ID without polluting the user's \code{GlobalSymbolTable}.
+\end{enumerate}
+\end{rationale}
+
+\begin{invariantbox}[Round-Trip Recoverability \& Prover Purity]
+\begin{itemize}
+    \item \textbf{Parentheses are never stripped from stored ASTs:} Removing \code{( T )} or \code{( F )} nodes would make printed formulas lose associativity/precedence when read by a human or re-parsed. Only \code{AstComparator} and axiom matchers unwrap parentheses as a non-mutating read-only view.
+    \item \textbf{Placeholder-free invariant:} Only macro \code{Definition} templates may contain placeholder \code{SymbolKind}s or \code{RepetitionPlaceholder}s; all proven/unproven formulas and \code{targetFormula}s are guaranteed placeholder-free.
+\end{itemize}
+\end{invariantbox}
+
+\chapter{Stack-Indexed \code{EnvironmentStack} \& Global Tables}
+
+\section{Why Not Store Symbols \& Rules Inside Each \code{Environment}?}
+In an ITP, users enter deeply nested sub-proofs (\code{mission}, \code{contra}, \code{split}). If every \code{Environment} owned its own symbol vector and grammar map, looking up a nickname or querying Earley production rules would have to walk every frame on the stack. Instead, \code{EnvironmentStack} owns \textbf{two global tables} while each \code{Environment} acts as a lightweight slice marker:
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}p{3.6cm}p{9.8cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Owned Data \& Role} \\
+\midrule
+\code{GlobalSymbolTable} &
+\code{vector<SymbolEntry> entries} (index = \code{SymbolId}; indices \code{0..5} reserved for \code{P, T, U, V, F, PF}); \code{unordered\_map<string, SymbolId> nicknameToId} (excludes \code{0..5} so users can name variables \code{T}, \code{V}, etc.); sparse maps \code{longNames}, \code{macroDefinitions}, and \code{precomputedVars}. \\
+\addlinespace
+\code{GlobalGrammarTable} &
+\code{std::map<ProductionRule, RuleId> ruleToId} (ordered by \code{(LHS, RHS, priority)}) paired with \code{vector<MapIterator> ruleById}. \\
+\addlinespace
+\code{Environment} &
+\code{isRoot}, \code{targetFormulaId}, \code{parentFormulaId}, \code{startSymbolIndex}, \code{startRuleIndex}, \code{unordered\_set<SymbolId> provenFolFormulaIds}, and \code{assumedFreeVars}. \\
+\bottomrule
+\end{tabular}
+\caption{Global Tables vs. Per-Frame State in \code{EnvironmentStack}}
+\end{table}
+
+\begin{rationale}[Key Design Choices for \code{EnvironmentStack}]
+\begin{itemize}
+    \item \textbf{Why \code{vector<Environment>} instead of \code{std::stack}?} The stack is never empty (Frame 0 is root), and the program needs read-only access to all lower frames while restricting normal writes to the topmost active frame.
+    \item \textbf{Why \code{startSymbolIndex} \& \code{startRuleIndex}?} When a child \code{Environment} finishes or exits, rolling back all symbols, rules, long names, and definitions it created takes $O(1)$ per removed item: pop \code{entries} and \code{ruleById} from the back down to those start indices while erasing their keys from \code{nicknameToId} and \code{ruleToId}.
+    \item \textbf{Why LIFO-only deletion in the active frame?} Deleting an item from the middle of \code{entries} would shift \code{SymbolId}s and could break newer objects that depend on it. Restricting active-frame deletion to \code{pop\_back} eliminates dependency corruption without needing a full dependency graph.
+    \item \textbf{Why \code{provenFolFormulaIds} stayed per-\code{Environment}:} A formula created in Frame 0 can be proven inside a temporary child Frame 1 (\code{mission}/\code{contra}), and must automatically revert to unproven if Frame 1 pops via \code{exit}. Keeping an \code{unordered\_set<SymbolId>} per frame makes that scoping effortless.
+    \item \textbf{Why \code{std::map} + \code{vector<MapIterator>} for \code{ProductionRule}?} In Earley parsing, finding all rules for a non-terminal \code{LHS} takes $O(\log n)$ via \code{lower\_bound}/\code{upper\_bound}. Because \code{std::map} iterators are never invalidated by inserting/erasing \emph{other} elements, \code{ruleById[ruleId]} gives $O(1)$ lookup by \code{RuleId}.
+    \item \textbf{Why \code{ProductionRule::operator<} compares \code{(LHS, RHS, priority)}:} Mathematics reuses identical syntax for different concepts (e.g., \code{|x|} for absolute value and \code{|x|} for norm). Including \code{float priority} in the key allows duplicate \code{(LHS, RHS)} rules iff their priorities differ! When \code{priority t1/f1 x} updates a priority, the old entry is erased via \code{ruleById[id]}, reinserted with the new priority, and \code{ruleById[id]} is immediately updated to the new iterator (never during parsing).
+\end{itemize}
+\end{rationale}
+
+\chapter{Lexing, Dynamic CFG \& Aycock--Horspool Earley Parsing}
+
+\section{UTF-8 Tokenization \& Command Syntax Matching}
+Before parsing mathematical expressions, the input line (terminated by newline) is split into tokens:
+\begin{itemize}
+    \item Contiguous \code{[a-zA-Z0-9\_]+} characters (ASCII letters, digits, underscore) form a single word token.
+    \item Spaces and tabs separate tokens and are discarded.
+    \item Every other ASCII symbol (e.g., \code{(}, \code{)}, \code{"}) and every multi-byte UTF-8 character (Greek letters, $\forall, \exists, \in, \varepsilon, \iota, \Rightarrow$) is emitted as its own single token.
+\end{itemize}
+Next, \code{CommandRegistry} matches \code{tokens[0]} against each command's mutually exclusive \code{SyntaxPattern}(s), classifying arguments into \code{Simple} (fixed words/numbers), \code{Name} (quoted \code{"..."} if $>1$ word, creating a \emph{long} object with a unique single-word \code{nickname}), and \code{Definition} (unquoted, at most one per syntax, deduced by pattern boundaries).
+
+\section{Dual-Mode Lexing}
+\begin{itemize}
+    \item \textbf{Name Mode:} Unknown words are \emph{allowed} and immediately become new terminal symbols (\code{SymbolKind::Other}). Placeholders are replaced by their non-terminals to form a \emph{semi-reduced} RHS and inserted into \code{GlobalGrammarTable} with default priority \code{0.0f}. If \code{(LHS, RHS, 0.0f)} already exists, the user is immediately prompted for a distinct non-zero priority.
+    \item \textbf{Definition Mode:} Every token must already exist in \code{nicknameToId} (or be a valid symbol); otherwise the lexer throws \code{"undefined primitive"}.
+\end{itemize}
+
+\section{Predefined CFG, Non-Terminal \code{U} \& the 9 Placeholders}
+The root environment initializes the predefined CFG with start symbol \code{P}:
+\begin{align*}
+    \text{P} &\to \text{T} \mid \text{F} \mid \text{PF} \\
+    \text{T} &\to \text{V} \mid \text{U} \mid (\text{T}) \mid \varepsilon\,\text{V}\,\text{F} \mid \iota\,\text{V}\,\text{F} \\
+    \text{F} &\to \neg\,\text{F} \mid \text{F} \lor \text{F} \mid \text{F} \land \text{F} \mid \text{F} \Rightarrow \text{F} \mid \text{F} \Leftrightarrow \text{F} \mid (\text{F}) \mid \forall\,\text{V}\,\text{F} \mid \exists\,\text{V}\,\text{F} \mid \top \mid \bot \\
+    \text{PF} &\to (\text{PF}) \mid \text{PF} \land \text{PF} \mid \text{PF} \lor \text{PF} \mid \text{PF} \Rightarrow \text{PF} \mid \text{PF} \Leftrightarrow \text{PF} \mid \neg\,\text{PF} \mid \top \mid \bot
+\end{align*}
+
+\begin{rationale}[Why Non-Terminal \code{U} and Why 9 Placeholders?]
+\begin{itemize}
+    \item \textbf{Eliminating bare-variable checks via \code{U}:} Function macros register under \code{U -> semiReducedName}, and \code{NonVarTermPlaceholder}s map to \code{U}. Because \code{T -> V | U} keeps \code{V} separate from \code{U}, the grammar itself prevents a bare variable from matching a non-variable term slot—eliminating runtime prediction hacks in Earley!
+    \item \textbf{Recursive / Inductive Macros:} Because \code{Name} registers its production rule \emph{before} \code{Definition} is parsed, a macro can reference itself inside its own definition (e.g., Peano addition). Earley handles left-, right-, and self-recursion without infinite loops.
+    \item \textbf{9 Placeholder Types:} Four standard placeholders (\code{Term}, \code{Variable}, \code{Formula}, \code{NonVarTerm}) bind to the same subtree across repetitions; four \emph{distinct} counterparts bind independently in each repetition instance (e.g., $\{x_1, x_2, \dots, x_n\}$); and the 9th type, \code{RepetitionPlaceholder} \code{r}, creates \code{r -> $\varepsilon$} and left-recursive \code{r -> r <pattern>} (nested repetitions prohibited). When a \code{RepetitionPlaceholder} appears inside a macro's \code{Definition} as an infix fragment, its positions are recorded, temporarily removed for Earley parsing, and re-attached to the resulting parent \code{InternalNode}s afterward.
+\end{itemize}
+\end{rationale}
+
+\section{Aycock--Horspool Earley \& Ambiguity Resolution}
+Because \code{RepetitionPlaceholder} introduces nullable ($\varepsilon$) productions, the parser uses the \textbf{Aycock--Horspool} Earley algorithm (\code{predict}, \code{scan}, \code{complete}), tracking candidate rule sequences on the fly. At completion time, ambiguities are uniquely resolved by two deterministic rules:
+\begin{enumerate}
+    \item \textbf{Priority:} Higher priority means the rule is \emph{broken later} (sits lower/deeper in the parse tree, binding tighter like \code{*} vs. \code{+}).
+    \item \textbf{Tie-Breaker (Left-Associativity):} When priorities tie (e.g., \code{6 - 3 - 2}), the completion step selects the derivation with the \textbf{longest left operand} (yielding \code{(6 - 3) - 2}).
+\end{enumerate}
+
+% =========================================================================
+% LAYER 4: SYMBOLIC MANIPULATION, PROVING & AUTOMATION
+% =========================================================================
+\part{Layer 4: AST Operations, Macro Expansion \& Proving}
+
+\chapter{AST Operations, Precomputed Variables \& Visualization}
+
+All operations on \code{Node} implement the Visitor pattern (\code{INodeVisitor} with \code{visitInternal}, \code{visitLeaf}, \code{visitSkolemFunction}) so \code{Node} itself stays minimal:
+
+\begin{itemize}
+    \item \textbf{Precomputed Variable Metadata (\code{VariableAnalyzer}):} A variable inside a formula can be \emph{explicit} (direct \code{LeafNode}) or \emph{implicit} (inside the definition of a referenced macro/term/formula). To avoid costly recursive traversals on every check, each term/formula precomputes four non-mutually-exclusive \code{Set<SymbolId>}s once in a single preorder pass (skipping self-references on recursive macros) and caches them in \code{precomputedVars}:
+    \code{explicitFree}, \code{explicitBound}, \code{implicitFree}, \code{implicitBound}.
+    \item \textbf{Substitution \& Capture Detection (\code{Substitutor}):} Supports \code{substituteFreeVarWithTerm} (\code{st}), \code{substituteVarFree}, \code{substituteVarBound} (\code{cb}), and \code{substituteVarAll} (\code{ca}). Throws immediately if the target variable is implicit. In a single scope-tracking pass, detects all 5 ways substitution can alter satisfiability:
+    \begin{enumerate}
+        \item Free-to-bound capture (explicit quantifier $\forall/\exists/\varepsilon/\iota$ binds replacement's free var).
+        \item Free-to-bound capture (implicit binder inside a macro's \code{implicitBound}).
+        \item Free-variable merge (replacing free $x$ with $y$ when $y$ already appears free).
+        \item Bound-to-free capture (renaming $\forall x$ to $\forall y$ swallows an existing explicit/implicit free $y$).
+        \item Inner-binder shadowing (renaming outer $\forall x$ to $\forall y$ collides with an inner $\exists y$ or macro's \code{implicitBound}).
+    \end{enumerate}
+    \item \textbf{Pretty-Printing \& 2D Tree Rendering:} \code{TreePrinter} outputs a single-line preorder string cycling colors by bracket depth. \code{TreeVisualizer} (\code{print}) uses a two-pass bottom-up width/height layout to render arbitrary-arity trees in 2D, coloring nodes by \code{heightFromLeaf} (all leaves share one color). \code{StatePrinter} (\code{state}) renders every stack frame (position in \textbf{red}, non-empty categories in \textbf{orange}, nicknames in \textbf{black}, expressions bracket-colored). All three delegate coloring to \code{IColorFormatter} (DIP).
+\end{itemize}
+
+\chapter{\code{DefinitionExpander} \& Schema Instantiation}
+
+\section{AST-to-AST Macro Expansion (\code{fold})}
+\begin{enumerate}
+    \item \textbf{Multi-Occurrence Matching:} \code{findOccurrences()} walks the target AST left-to-right in preorder, matching subtrees against the macro's \code{Name} pattern. If a standard placeholder appears multiple times in \code{Name}, structural equality (\code{AstComparator::equals}) enforces consistent bindings. For \code{RepetitionPlaceholder}, it enumerates all feasible repetition counts $k \in [0, K_{\max}]$ bounded by the finite target AST size.
+    \item \textbf{Unbound Placeholders \& Capture Check:} Any placeholder in \code{Definition} not bound by \code{Name} triggers \code{IPlaceholderPromptProvider} for an object nickname. \code{ICaptureChecker} checks \emph{both} capture directions before splicing: (a) enclosing binders above the expansion site cannot capture the macro's free vars or prompted vars, and (b) internal binders inside \code{Definition} cannot capture free vars of the supplied argument subtrees.
+    \item \textbf{Direct Subtree Replacement:} The instantiated \code{Definition} subtree directly replaces the matched node—no parentheses needed.
+\end{enumerate}
+
+\section{The 8-Way Macro/Schema Taxonomy \& \code{SchemaInstantiator} (\code{is})}
+Function and Relation declarations fall into 8 categories depending on whether \code{Name} has placeholders and whether \code{Definition} is present:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& \textbf{Has \code{Definition}} & \textbf{No \code{Definition} (Schema)} \\
+\midrule
+\textbf{Function (arity $> 0$)} & Function Macro & Function Schema \\
+\textbf{Function (arity $= 0$)} & Term & Term Schema \\
+\textbf{Relation (arity $> 0$)} & Relation Macro & Relation Schema \\
+\textbf{Relation (arity $= 0$)} & Formula & Formula Schema \\
+\bottomrule
+\end{tabular}
+\end{center}
+Only \textbf{Formulas} and \textbf{Formula Schemas} can be proven. A proven formula containing a schema acts as a \textbf{Theorem Schema}: \code{SchemaInstantiator::areNamesSimilar} verifies matching signature structure so \code{is} can substitute any concrete macro/term/formula of similar \code{Name} without re-proving from scratch (checking capture on \code{implicitFree}).
+
+\chapter{Deductive System, ZFC Axioms \& Proof Structuring}
+
+\section{First-Order Axioms, Inference Rules \& ZFC}
+\begin{itemize}
+    \item \textbf{Logical Axioms (\code{DeductiveSystem}):}
+    \begin{itemize}
+        \item \code{E1}: $t_1 = t_1$ (AST \code{operator==} with read-only parenthesis unwrapping).
+        \item \code{E2} / \code{E3}: Congruence for terms and formulas: $(x_1=y_1 \land \dots \land x_n=y_n) \Rightarrow f(\bar{x}) = f(\bar{y})$ (and $R(\bar{x}) \Rightarrow R(\bar{y})$) for $n \ge 0$, checked \emph{without} allocating a new AST by recursively traversing explicit leaves and macro definitions when needed.
+        \item \code{Q1} / \code{Q2}: $\forall x\, R_1(x) \Rightarrow R_2$ and $R_1 \Rightarrow \exists x\, R_2(x)$, inferring $t$ via structural pattern matching and verifying no variable capture.
+    \end{itemize}
+    \item \textbf{Inference Rules:} \code{PC1} (Truth Tables) and \code{PC2} (Gentzen Sequent Calculus)—abstracting distinct atomic relations and quantified subformulas into propositional variables to test $(P_1 \land \dots \land P_n) \Rightarrow C$. This naturally subsumes Modus Ponens.
+    \item \textbf{ZFC Axioms (\code{ZfcAxiomSystem}):} Recognizes all 9 ZFC axioms/schemas (\code{extension}, \code{regularity}, \code{specification}, \code{pairing}, \code{union}, \code{power}, \code{infinity}, \code{replacement}, \code{choice}).
+\end{itemize}
+
+\section{Natural vs. Assumed Variables \& Scoped Subproofs}
+\begin{rationale}[Why We Dropped \code{QR1}/\code{QR2} in Favor of \code{intro} + \code{NaturalVariable}/\code{AssumedVariable}]
+Initially, we planned quantifier generalization/instantiation rules \code{QR1} and \code{QR2}. However, switching a variable from generalizable to assumed mid-proof would require tracking state rollbacks across child environments and guarding against stale AST flags. Dropping \code{QR1}/\code{QR2} and handling all four quantifier introduction/elimination cases in \code{intro} (with no in-place mode) keeps variables immutable in kind: forward $\exists$-elimination and backward $\forall$-introduction simply create fresh \code{AssumedVariable}s / \code{NaturalVariable}s in the active frame!
+\end{rationale}
+
+Scoped subproof commands (\code{mission}, \code{contra}, \code{split}, \code{left}, \code{right}, \code{imply}) use \code{targetFormulaId} and \code{parentFormulaId}: when a child frame proves its target, it pops, marks \code{parentFormulaId} proven in the parent frame, and intentionally \emph{cascade-pops} if the parent's target is now satisfied too. Local assumptions (\code{imply}, \code{contra}) record free variables in \code{assumedFreeVars} to preserve Hilbert's Deduction Theorem soundness.
+
+\chapter{Automated Theorem Proving: CNF, Skolemization \& Resolution}
+
+\begin{enumerate}
+    \item \textbf{Prenex CNF / DNF (\code{FormulaNormalizer}):} Eliminates $\Rightarrow, \Leftrightarrow$ (via \code{copy()}), pushes $\neg$ inward ($\neg\forall \to \exists\neg$, $\neg\exists \to \forall\neg$, $\neg\neg R \to R$), performs capture-safe alpha-conversion, pulls quantifiers outward, and distributes to CNF or DNF.
+    \item \textbf{Skolemization (\code{Skolemizer}):} Replaces $\exists y$ with a \code{SkolemFunction} over all enclosing universal variables (using its inherited \code{ruleId} as its Skolem ID) and strips all quantifiers.
+    \item \textbf{MGU (\code{MguFinder}):} Computes Most General Unifier between Skolemized formulas using Robinson's algorithm with an \code{occursCheck}.
+    \item \textbf{Resolution, Refutation \& Paramodulation:} Uses \code{Node::operator<} to maintain duplicate-free clause sets. \code{ResolutionRefutationProver} (\code{rr}) adds $\neg \text{target}$ and searches for $\bot$; \code{ParamodulationProver} (\code{rrp}) additionally rewrites via $t_1=t_2$, $R_3 \Leftrightarrow R_4$, and polarity-safe $R_1 \Rightarrow R_2$. Both enforce a \code{ProofBudget} (\code{maxSteps} and \code{timeout}).
+\end{enumerate}
+
+% =========================================================================
+% LAYER 5: COMMANDS, REVERSIBILITY & PERSISTENCE
+% =========================================================================
+\part{Layer 5: Commands, Undo/Redo \& Persistence}
+
+\chapter{The 53 REPL Commands}
+
+\small
+\begin{longtable}{@{}p{0.7cm}p{4.3cm}p{8.3cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Command Syntax} & \textbf{Purpose} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Command Syntax} & \textbf{Purpose} \\
+\midrule
+\endhead
+1 & \code{cv v1 ... vn} & Create $n \ge 1$ natural variables in active env. \\
+2--5 & \code{cpv/cpt/cpu/cpf x1..xn} & Create standard Var, Term, NonVarTerm, Formula placeholders. \\
+6 & \code{cdv/cdt/cdu/cdf x1..xn} & Create distinct-per-repetition placeholder variants. \\
+7 & \code{cR r <pattern>} & Create \code{RepetitionPlaceholder} (\code{r ->} $\varepsilon$ \code{| r <pattern>}). \\
+8--9 & \code{def\_f}/\code{def\_r id ["sig"] [def]} & Define Function/Relation Macro, Term/Formula, or Schema. \\
+10 & \code{ua f1 A} & Prove mandatory \code{f1} using axiom \code{A} (\code{E1..Q2} or 9 ZFC axioms). \\
+11 & \code{ir g1 A f1..fn} & Prove mandatory \code{g1} via \code{PC}/\code{PC2} from proven \code{f1..fn}. \\
+12 & \code{apply A [f1..fn]} & Lean-style: prove active \code{targetFormula} via axiom/rule \code{A}. \\
+13 & \code{epsilon f1 t1 f2} & From proven $\exists x\,f(x)$, define $t_1 := \varepsilon x\,f(x)$ and prove $f(t_1)$. \\
+14 & \code{iota f1 t1 f2 v1 f3} & Russell's $\iota$: define $t_1 := \iota x\,f(x)$, prove $f(t_1)$ and $\forall v_1 (f(v_1) \Leftrightarrow v_1=t_1)$. \\
+15 & \code{fold t1/f1 [n] t2/f2 t3/f3} & Expand $n$-th (or all) match of macro \code{t1/f1} inside \code{t2/f2}. \\
+16 & \code{is t1/f1 [n] t2/f2 t3/f3 t4/f4} & Instantiate schema \code{t2/f2} with similar \code{t3/f3} in \code{t1/f1}. \\
+17--19 & \code{st/cb/ca v1 rep [n] t2 t3} & Capture-checked free (\code{st}), bound (\code{cb}), or all (\code{ca}) substitution. \\
+20--21 & \code{cnf f1 f2}, \code{dnf f1 f2} & Convert \code{f1} to Prenex CNF or DNF saved as \code{f2}. \\
+22--23 & \code{simp\_l}/\code{simp\_r f1 [n] t2 t3} & Rewrite using proven $t_4=t_5$ or $f_4 \Leftrightarrow f_5$. \\
+24--25 & \code{rr f1 [t]}, \code{rrp f1 [t]} & Run Resolution Refutation / Paramodulation for at most \code{t} sec. \\
+26 & \code{auto f1} & Axioms $\to$ quantifier stripping $\to$ \code{PC2} CNF clause recursion. \\
+27--28 & \code{mission f1}, \code{contra f1 f2 f3} & Push direct subgoal or contradiction ($\neg$\code{f1} $\vdash \bot$) frame. \\
+29 & \code{exit} & Pop active frame (to recycle bin), or exit program if at root. \\
+30 & \code{intro [f1] v1/t1 f2} & 4-mode $\forall/\exists$ intro/elim on \code{f1} or \code{targetFormula}. \\
+31--32 & \code{neg+}/\code{neg- [f1] [f2]} & Double-negation intro/elim (supports safe in-place update). \\
+33--34 & \code{and/or f1 f2 f3} & Extract subformulas from conjunction (proven) or disjunction. \\
+35--38 & \code{split}, \code{left}, \code{right}, \code{imply} & Subgoal decomposition on active \code{targetFormula} ($\land, \lor, \Rightarrow$). \\
+39 & \code{df f1} & Un-mark \code{f1} as proven across all environments. \\
+40 & \code{priority t1/f1 x} & Update rule priority to float \code{x} with recursive clash prompts. \\
+41--42 & \code{print t1/f1}, \code{state} & Render 2D colored AST tree or full stack state dump. \\
+43--45 & \code{save}, \code{show}, \code{load} & Manage binary state snapshots in \code{program\_states/}. \\
+46--48 & \code{save\_h}, \code{show\_h}, \code{load\_h} & Manage replayable command history in \code{history\_files/}. \\
+49--50 & \code{undo}, \code{redo} & Reverse/replay reversible commands via dual recycle bins. \\
+51--52 & \code{swap x}, \code{restore x} & Offload/reload bottom \code{x} recycle-bin records to disk. \\
+53 & \code{help} / \code{guide} & Display command syntaxes and usage examples. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\chapter{Undo/Redo, Dual Recycle Bins \& Disk Swapping}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    scale=0.82, transform shape,
+    box/.style={draw=PrimaryNavy, fill=RationaleBg, rounded corners=3pt, minimum width=3.1cm, minimum height=1.1cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, color=PrimaryNavy}
+]
+    \node[box] (hist) {\textbf{CommandHistory}\\{\scriptsize \code{records[]} + \code{uint cursor}}};
+    \node[box, right=1.0cm of hist] (mgr) {\textbf{UndoRedoManager}\\{\scriptsize bounds-checked cursor}};
+    \node[box, above right=0.5cm and 1.0cm of mgr] (perm) {\textbf{PermanentRecycleBin}\\{\scriptsize \code{std::deque<RecycleRecord>}}};
+    \node[box, below right=0.5cm and 1.0cm of mgr] (temp) {\textbf{TempRecycleBin}\\{\scriptsize cleared on normal cmds}};
+    \node[box, right=0.9cm of perm] (swap) {\textbf{\code{ISwapStorage}}\\{\scriptsize \code{swap x} / \code{restore x}}};
+
+    \draw[arr] (mgr) -- (hist);
+    \draw[arr] (mgr) -- node[above,sloped,font=\scriptsize]{pop/push top} (perm);
+    \draw[arr] (mgr) -- node[below,sloped,font=\scriptsize]{push/pop} (temp);
+    \draw[arr] (perm) -- node[above,font=\scriptsize]{bottom $x$} (swap);
+\end{tikzpicture}
+\caption{Dual Recycle Bins and Disk Swapping Architecture}
+\end{figure}
+
+\begin{rationale}[Why Two Recycle Bins and \code{std::deque}?]
+\begin{itemize}
+    \item \textbf{Permanent vs. Temporary Recycle Bins:} When a normal command destroys an object (e.g., \code{exit} pops a frame), that record moves to \code{PermanentRecycleBin} so \code{undo} can restore it. Conversely, when \code{undo} destroys a newly created object, it moves to \code{TempRecycleBin} so \code{redo} can restore it. Any new command other than \code{undo}/\code{redo} immediately clears \code{TempRecycleBin}.
+    \item \textbf{Why \code{std::deque} + \code{swap x} / \code{restore x}:} Long sessions accumulate old destroyed frames at the bottom of \code{PermanentRecycleBin}. Using \code{std::deque} provides $O(1)$ stack operations at the \emph{back} (for \code{undo}/\code{redo}) and $O(1)$ batch removal/insertion at the \emph{front} (to swap bottom layers to secondary storage).
+\end{itemize}
+\end{rationale}
+
+\chapter{Persistence Formats \& User Precautions}
+
+\section{Lossless Persistence (\code{.zfch} and \code{.zfcstate})}
+\begin{itemize}
+    \item \textbf{History Files (\code{history\_files/*.zfch}):} Plain UTF-8 line-delimited text saving commands since program start or the last \code{load\_h}. Lossless and directly replayable.
+    \item \textbf{Program State Files (\code{program\_states/*.zfcstate}):} A versioned binary format (\code{"ZFC1"} header) storing \code{GlobalSymbolTable}, \code{GlobalGrammarTable} (exact IEEE-754 floats), preorder-serialized \code{Node*} ASTs (no raw pointers), \code{EnvironmentStack}, \code{CommandHistory} + \code{cursor}, both recycle bins, and the swap file link. Neither \code{save} nor \code{load} alters undo/redo history.
+\end{itemize}
+
+\section{Documented User Precautions}
+\begin{enumerate}
+    \item \textbf{Parenthesized variables in \code{U} slots:} Avoid double-parenthesizing bare variables (such as \code{f((x))}) in non-variable term slots.
+    \item \textbf{Trailing placement of \code{RepetitionPlaceholder} in \code{Definition}:} Place infix repetition fragments as optional trailing suffixes (e.g., \code{y = x1 RepDef}) rather than before binary operators so removing \code{RepDef} temporarily leaves a valid parseable sentence.
+    \item \textbf{Semantic validity of macro patterns:} Users are responsible for writing meaningful repetition patterns; gibberish macro definitions can never compromise prover soundness.
+\end{enumerate}
+
+\end{document}

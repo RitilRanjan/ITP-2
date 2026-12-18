@@ -1,0 +1,181 @@
+#include "lexer.h"
+#define print(x) magic_enum::enum_name(x)
+using vvs = vector<vs>;
+using puiui = pair<ui, ui>;
+using qpuiui = queue<puiui>;
+using vvui = vector<vui>;
+using vvvui = vector<vvui>;
+using vvvvui = vector<vvvui>;
+using vpuiui = vector<puiui>;
+using vvpuiui = vector<vpuiui>;
+using vvvpuiui = vector<vvpuiui>;
+
+struct Up_helper{
+    ui prev_i, prev_k, up_k;// up_j = prev_i
+    Up_helper(const ui& prev_i, const ui& prev_k, const ui& up_k): prev_i(prev_i), prev_k(prev_k), up_k(up_k){}
+    bool operator==(const Up_helper& other) const{
+        return prev_i == other.prev_i && prev_k == other.prev_k && up_k == other.up_k; 
+    }
+};
+namespace std{
+    template <>
+    struct hash<Up_helper> {
+        size_t operator()(const Up_helper& obj) const noexcept {
+            size_t h1 = hash<int>{}(obj.prev_i);
+            size_t h2 = hash<int>{}(obj.prev_k);
+            size_t h3 = hash<int>{}(obj.up_k);
+            
+            // Standard shift and bitwise combination formula
+            h1 =  h1 ^ (h2 + 0x9e3779b9 + (h1 << 6) + (h1 >> 2));
+            return h1 =  h1 ^ (h3 + 0x9e3779b9 + (h1 << 6) + (h1 >> 2));
+        }
+    };
+}
+using vU = vector<Up_helper>;
+using vvU = vector<vU>;
+using vvvU = vector<vvU>;
+using vvvvU = vector<vvvU>;
+using u_sU = unordered_set<Up_helper>;
+using u_mUui = unordered_map<Up_helper, ui>;
+
+class Earley_tuple{
+  public:
+    string LHS;
+    vR_Tc_i Rule;
+    ui pos;
+    inline Earley_tuple(const string LHS, const vR_Tc_i& Rule, const ui& pos = 0):
+        LHS(LHS), Rule(Rule), pos(pos){
+        if(Rule->RHS.size() < pos){
+            cerr << "Rule length = " << Rule->RHS.size() << " is less than pos = " << pos;
+            abort();
+        }
+        for(auto& ptr:Rule->RHS){
+            if(!ptr){
+                cerr << "RHS contains nullptr";
+                abort();
+            }
+        }
+    }
+    friend ostream& operator<<(ostream& os, const Earley_tuple& obj);
+    rule_symbol* next() const;
+    inline Earley_tuple(const Earley_tuple& other): LHS(other.LHS), Rule(other.Rule), pos(other.pos){}
+    bool operator==(const Earley_tuple& other) const{ return LHS == other.LHS && Rule == other.Rule && pos == other.pos;}
+};
+using vE = vector<Earley_tuple>;
+using vvE = vector<vE>;
+using vvvE = vector<vvE>;
+using puiE = pair<ui, Earley_tuple>;
+using vpuiE = vector<puiE>;
+
+class Anode{
+  protected:
+    // virtual bool comparison_helper(const Anode& other) const{ return name() < other.name();}
+  public:
+    u_msTc_i it;
+    ui pos;
+    Anode(const ui& pos = 0, const u_msTc_i& it = symbol_table.end());
+    string name() const;
+    virtual node_type type() const = 0;
+    tokens sub_type() const;
+    friend ostream& operator<<(ostream& os, const Anode& obj){
+        os << obj.name() << " (" << obj.pos << ")";
+        return os;
+    }
+    // virtual ui size() const = 0;
+    // inline friend bool operator<(const Anode& first, const Anode& second){ return first.comparison_helper(second);}
+};
+
+class Aterminal: public Anode{// For terminals, their name can be present in both strings and production rules.
+  public:
+    ui space;
+    Aterminal(const ui& pos = 0, const u_msTc_i& it = symbol_table.end(), const ui& space = 0);
+    node_type type() const override;
+    // ui size() const override;
+};
+
+class Anon_terminal;
+using s_pAt = shared_ptr<Aterminal>;
+using vs_pAt = vector<s_pAt>;
+using s_pAn = shared_ptr<Anon_terminal>;
+class Packed{
+  public:
+    vs_pAt terminal_nodes;
+    s_pAn last_non_terminal;
+    Packed(vs_pAt&& terminal_nodes = {}, const s_pAn& last_non_terminal = nullptr);
+};
+
+using u_pP = unique_ptr<Packed>;
+struct intermediate{
+    vR_Tc_i itr;
+    u_pP child;
+    u_pP prev;
+    intermediate(const vR_Tc_i& itr, u_pP&& child = {}, u_pP&& prev = {});
+};
+using u_pI = unique_ptr<intermediate>;
+using vu_pI = vector<u_pI>;
+
+class Anon_terminal: public Anode{// For repitition placeholder, its name can be present in production rules,
+    // bool comparison_helper(const Anode& other) const override;
+    public:// but not in strings. For long terms and formulae, their name will neither be present in production
+    vu_pI possibilities;// rules nor strings. For short terms and formulae, their names can be present in both.
+    Anon_terminal(const ui& pos = 0, const u_msTc_i& it = symbol_table.end(), vu_pI&& possibilities = {});
+    node_type type() const override;
+    // ui size() const override;
+};
+#define d_ccAn_ dynamic_cast<const Anon_terminal*>
+#define d_cAn_ dynamic_cast<Anon_terminal*>
+#define d_cAt_ dynamic_cast<Aterminal*>
+using s_pA = shared_ptr<Anode>;
+using vs_pA = vector<s_pA>;
+using u_mUs_pA = unordered_map<Up_helper, s_pA>;
+
+
+bool search_earley(vE& S_i_j, const Earley_tuple& Et);
+bool search_earley(vE& S_i_j, const string& LHS, const vR_Tc_i& Rule, const ui& pos = 0);
+void Predict(const string& LHS, vE& S_i_i, qpuiui& next, const ui& i);
+void Scan(const Earley_tuple& Et, vE& S_i_plus_1_j, qpuiui& next, const ui& j, vui& Prev_i_plus_1_j, const ui& k);
+vpuiE Completion_helper(const string& LHS, const vvE& S_j, vvvU& Up_i, const vvE& S_i, const ui& j, const ui& k);
+void Complete(const Earley_tuple& Et, vvE& S_i, const vvE& S_j, qpuiui& next, vvvU& Up_i, const ui& j, const ui& k);
+vvvE Earley_algorithm(const vS& input, const string& start_symbol, vvvvU& Up, vvvui& Prev, vvvvui& Nullable);
+u_pP create_Packed(const ui& step, const ui& origin, const ui& index, u_mUs_pA& memo,
+    const vvvE& S, const vS& input, const vvvui& Prev);
+s_pA DFS(const ui& step, const ui& origin, const ui& index, u_mUs_pA& memo, const vvvE& S,
+    const vS& input, const vvvvU& Up, const u_mUui& Nullable);
+Anode* parser(const vS& input, const string& start_symbol);// Earley algorithm with Aycock Horspool approach
+void PPF_to_tokens_helper(Anode* input, vS& answer);
+vS PPF_to_tokens(Anode* input);
+void PPF_verifier(Anode* input);
+
+class node{
+  public:
+    u_msTc_i it;
+    node(const u_msTc_i& it = symbol_table.end());
+    string name() const;
+    virtual node_type type() const = 0;
+    tokens sub_type() const;
+    friend ostream& operator<<(ostream& os, const node& obj){
+        os << obj.name() << " ";
+        return os;
+    }
+};
+using u_pN = unique_ptr<node>;
+using vu_pN = vector<u_pN>;
+class terminal: public node{
+  public:
+    ui space;
+    terminal(const ui& space = 0, const u_msTc_i& it = symbol_table.end());
+    node_type type() const override{ return node_type::t;}
+};
+class non_terminal: public node{
+  public:
+    vu_pN definition;
+    non_terminal(const u_msTc_i& it = symbol_table.end(), vu_pN&& definition = {});
+    node_type type() const override{ return node_type::n;}
+};
+
+#define d_ct_ dynamic_cast<terminal*>
+#define d_cn_ dynamic_cast<non_terminal*>
+using vN_ = vector<node*>;
+vs tokens_to_rules(const vs_pA& input);
+node* ambiguity_resolver(Anode* input);
+void AST_verifier(node* input);

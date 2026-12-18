@@ -1,0 +1,81 @@
+# Level 22: Russell Iota Operator (iota)
+
+## Theory: FOL
+
+## Initial State
+```zfcstate
+WkZDMQIAAAAABgAAAAAAAAACAAAAAAAAAFBGBQAAAAAAAAABAAAAAAAAAEYEAAAAAAAAAAEAAAAAAAAAVgMAAAAAAAAAAQAAAAAAAABVAgAAAAAAAAABAAAAAAAAAFQBAAAAAAAAAAEAAAAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAEAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAUAAAAAAAAAAAAAAAAAAwAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAwAAAAAAAAAAAAAAAAAEAAAAAAAAAAEAAAAAAAAAAQAAAAAAAAACAAAAAAAAAAAAAAAAAAUAAAAAAAAAAQAAAAAAAAADAAAAAAAAAAYAAAAAAAAAAQAAAAAAAAAHAAAAAAAAAAAAAAAAAAYAAAAAAAAAAQAAAAAAAAADAAAAAAAAAAgAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAAAAAAAAAcAAAAAAAAAAQAAAAAAAAADAAAAAAAAAAkAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAAAAAAAAAgAAAAAAAAABAAAAAAAAAACAAAAAAAAAAoAAAAAAAAABAAAAAAAAAAAAAAAAAAJAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAwAAAAAAAAABAAAAAAAAAAAAAAAAAAKAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAsAAAAAAAAABAAAAAAAAAAAAAAAAAALAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAA0AAAAAAAAABAAAAAAAAAAAAAAAAAAMAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAAANAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAGAAAAAAAAAAQAAAAAAAAABwAAAAAAAAAAAAAAAAAOAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAPAAAAAAAAAAMAAAAAAAAABAAAAAAAAAAAAAAAAAAPAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAQAAAAAAAAAAMAAAAAAAAABAAAAAAAAAAAAAAAAAAQAAAAAAAAAAQAAAAAAAAAAQAAAAAAAAASAAAAAAAAAAAAAAAAABEAAAAAAAAABAAAAAAAAAABAAAAAAAAABEAAAAAAAAAAAAAAAAAEgAAAAAAAAAEAAAAAAAAAAMAAAAAAAAAAQAAAAAAAAATAAAAAAAAAAEAAAAAAAAAAAAAAAAAEwAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABgAAAAAAAAAFAAAAAAAAAAcAAAAAAAAAAAAAAAAAFAAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABQAAAAAAAAALAAAAAAAAAAUAAAAAAAAAAAAAAAAAFQAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABQAAAAAAAAAMAAAAAAAAAAUAAAAAAAAAAAAAAAAAFgAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABQAAAAAAAAANAAAAAAAAAAUAAAAAAAAAAAAAAAAAFwAAAAAAAAAFAAAAAAAAAAMAAAAAAAAABQAAAAAAAAAOAAAAAAAAAAUAAAAAAAAAAAAAAAAAGAAAAAAAAAAFAAAAAAAAAAIAAAAAAAAACgAAAAAAAAAFAAAAAAAAAAAAAAAAABkAAAAAAAAABQAAAAAAAAABAAAAAAAAABIAAAAAAAAAAAAAAAAAGgAAAAAAAAAFAAAAAAAAAAEAAAAAAAAAEQAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABQFwAAAAAAAAAAAAEAAAAAAAAAAQAAAAAAAABUFwAAAAAAAAAAAAIAAAAAAAAAAQAAAAAAAABVFwAAAAAAAAAAAAMAAAAAAAAAAQAAAAAAAABWFwAAAAAAAAAAAAQAAAAAAAAAAQAAAAAAAABGFwAAAAAAAAAAAAUAAAAAAAAAAgAAAAAAAABQRhcAAAAAAAAAAAAGAAAAAAAAAAEAAAAAAAAAKBYAAAAAAAAAAAAHAAAAAAAAAAEAAAAAAAAAKRYAAAAAAAAAAAAIAAAAAAAAAAIAAAAAAAAAzrUWAAAAAAAAAAAACQAAAAAAAAACAAAAAAAAAM65FgAAAAAAAAAAAAoAAAAAAAAAAgAAAAAAAADCrBYAAAAAAAAAAAALAAAAAAAAAAMAAAAAAAAA4oinFgAAAAAAAAAAAAwAAAAAAAAAAwAAAAAAAADiiKgWAAAAAAAAAAAADQAAAAAAAAADAAAAAAAAAOKHkhYAAAAAAAAAAAAOAAAAAAAAAAMAAAAAAAAA4oeUFgAAAAAAAAAAAA8AAAAAAAAAAwAAAAAAAADiiIAWAAAAAAAAAAAAEAAAAAAAAAADAAAAAAAAAOKIgxYAAAAAAAAAAAARAAAAAAAAAAMAAAAAAAAA4oqlFgAAAAAAAAAAABIAAAAAAAAAAwAAAAAAAADiiqQWAAAAAAAAAAAAEwAAAAAAAAABAAAAAAAAAD0WAAAAAAAAAAAAAQAAAAAAAAAUAAAAAAAAABsAAAAAAAAA/////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+```
+
+## Preloaded Environment
+```text
+Environment 0 (root)
+```
+
+## Goal Terms
+- t_iota := ι x ( x = y )
+
+## Goal Formulas
+- f_iota := ι x ( x = y ) = y
+- f_equiv := ∀ w ( ( w = y ) ⇔ ( w = t_iota ) )
+
+## Allowed Commands
+- cv, def_r, ua, ir, iota
+
+## Allowed Axioms
+- E1, E3, Q2
+
+## Allowed Rules
+- PC, PC1, PC2, QR1
+
+## Hints
+1. Let's prove the standard unfolding: 'Q(ιx P x) ⇔ ∃y (∀z (P z ⇔ y = z) ∧ Q y)'. We have pre-defined two unary relations 'P' and 'Q' for you in this level.
+2. Congratulations on completing the *Basics of ITP* game! Technically you have enough knowledge to be able to prove anything which is provable but you must have experienced that the proving experience is a bit cumbersome, requiring to type a lot even for simple proofs like this one. For such purposes, you need to use more advanced REPL commands which are covered in the next game.
+3. Declare natural variable(s) with 'cv x y z w'.
+4. Define formula/relation macro with 'def_r yy y = y'.
+5. Prove using axiom with 'ua yy E1'.
+6. Define formula/relation macro with 'def_r zz z = z'.
+7. Prove using axiom with 'ua zz E1'.
+8. Define formula/relation macro with 'def_r e3 z = y ⇒ ( z = z ⇒ y = z )'.
+9. Prove using axiom with 'ua e3 E3'.
+10. Define formula/relation macro with 'def_r imp_zy z = y ⇒ y = z'.
+11. Prove using inference rule with 'ir imp_zy PC2 zz e3'.
+12. Define formula/relation macro with 'def_r p_qr1 y = y ⇒ ( z = y ⇒ y = z )'.
+13. Prove using inference rule with 'ir p_qr1 PC2 imp_zy'.
+14. Define formula/relation macro with 'def_r q_all y = y ⇒ ∀ z ( z = y ⇒ y = z )'.
+15. Prove using inference rule with 'ir q_all QR1 p_qr1'.
+16. Define formula/relation macro with 'def_r all_z ∀ z ( z = y ⇒ y = z )'.
+17. Prove using inference rule with 'ir all_z PC2 yy q_all'.
+18. Define formula/relation macro with 'def_r body y = y ∧ ∀ z ( z = y ⇒ y = z )'.
+19. Prove using inference rule with 'ir body PC2 yy all_z'.
+20. Define formula/relation macro with 'def_r q2 ( y = y ∧ ∀ z ( z = y ⇒ y = z ) ) ⇒ ∃ x ( x = y ∧ ∀ z ( z = y ⇒ x = z ) )'.
+21. Prove using axiom with 'ua q2 Q2'.
+22. Define formula/relation macro with 'def_r ex_u ∃ x ( x = y ∧ ∀ z ( z = y ⇒ x = z ) )'.
+23. Prove using inference rule with 'ir ex_u PC2 body q2'.
+24. Apply iota operator with 'iota ex_u t_iota f_iota w f_equiv'.
+
+## Walkthrough
+```itp
+cv x y z w
+def_r yy y = y
+ua yy E1
+def_r zz z = z
+ua zz E1
+def_r e3 z = y ⇒ ( z = z ⇒ y = z )
+ua e3 E3
+def_r imp_zy z = y ⇒ y = z
+ir imp_zy PC2 zz e3
+def_r p_qr1 y = y ⇒ ( z = y ⇒ y = z )
+ir p_qr1 PC2 imp_zy
+def_r q_all y = y ⇒ ∀ z ( z = y ⇒ y = z )
+ir q_all QR1 p_qr1
+def_r all_z ∀ z ( z = y ⇒ y = z )
+ir all_z PC2 yy q_all
+def_r body y = y ∧ ∀ z ( z = y ⇒ y = z )
+ir body PC2 yy all_z
+def_r q2 ( y = y ∧ ∀ z ( z = y ⇒ y = z ) ) ⇒ ∃ x ( x = y ∧ ∀ z ( z = y ⇒ x = z ) )
+ua q2 Q2
+def_r ex_u ∃ x ( x = y ∧ ∀ z ( z = y ⇒ x = z ) )
+ir ex_u PC2 body q2
+iota ex_u t_iota f_iota w f_equiv
+```
