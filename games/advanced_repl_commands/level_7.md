@@ -29,7 +29,7 @@ Environment 0 (root)
 - QR1, QR2, PC, PC1, PC2
 
 ## Hints
-1. Level 7: Backwards Reasoning ('apply2' and 'apply3') Sometimes it's easier to work backwards from the goal rather than forwards from the premises. We have two commands for this: 'apply3' and 'apply2'.
+1. Sometimes it's easier to work backwards from the goal rather than forwards from the premises. We have two commands for this: 'apply3' and 'apply2'.
 2. 'apply3' is Backwards Modus Ponens. If your goal is 'B', and you have a proven implication 'A ⇒ B', typing 'apply3 <name of implication>' changes your goal to 'A'.
 3. 'apply2' works backwards with Inference Rules (like 'QR1' or 'PC1'). If your goal matches the output of a rule, 'apply2 <RuleName>' computes the required premise and makes THAT your new goal!
 4. Also note: the 'apply' command itself can be used without the '<target>' argument (via the 1-argument rule) to implicitly target the current goal formula.
@@ -49,7 +49,6 @@ Environment 0 (root)
 18. Assume antecedent and set consequent as target with 'imply h_p sub_q'.
 19. Apply backward Modus Ponens with 'apply3 h_pq need_p'.
 20. Prove the active mission target with 'apply PC2 h_p'.
-
 ## Walkthrough
 ```itp
 cv x y

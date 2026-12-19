@@ -36,26 +36,24 @@ Environment 0 (root)
 - QR1, QR2, PC, PC1, PC2
 
 ## Hints
-1. Level 4: Subset relation is antisymmetric.
-2. We want to prove that if A ⊆ B and B ⊆ A, then A = B.
-3. This means that two sets are equal if and only if they are subsets of each other. You will need to use the Axiom of Extension here.
-4. Finally close the mission goal by typing `apply PC1 lemma f4.
-5. Open a sub-proof mission with 'mission goal'.
-6. Assume antecedent and set consequent as target with 'imply h_conj g_eq'.
-7. Decompose connective with 'and h_conj h_ab h_ba'.
-8. Expand/fold definition with 'fold subset 1 h_ab ab_f'.
-9. Expand/fold definition with 'fold subset 1 h_ba ba_f'.
-10. Declare natural variable(s) with 'cv u'.
-11. Define formula/relation macro with 'def_r lemma ∀ u ( u ∈ A ⇔ u ∈ B )'.
-12. Open a sub-proof mission with 'mission lemma'.
-13. Strip quantifier / introduce witness with 'intro w w_iff'.
-14. Strip quantifier / introduce witness with 'intro ab_f w w_ab'.
-15. Strip quantifier / introduce witness with 'intro ba_f w w_ba'.
-16. Prove the active mission target with 'apply PC2 w_ab w_ba'.
-17. Define formula/relation macro with 'def_r ext ( ∀ u ( u ∈ A ⇔ u ∈ B ) ) ⇒ A = B'.
-18. Prove using axiom with 'ua ext extension'.
-19. Prove the active mission target with 'apply PC2 lemma ext'.
-
+1. We want to prove that if A ⊆ B and B ⊆ A, then A = B.
+2. This means that two sets are equal if and only if they are subsets of each other. You will need to use the Axiom of Extension here.
+3. Finally close the mission goal by typing `apply PC1 lemma f4.
+4. Open a sub-proof mission with 'mission goal'.
+5. Assume antecedent and set consequent as target with 'imply h_conj g_eq'.
+6. Decompose connective with 'and h_conj h_ab h_ba'.
+7. Expand/fold definition with 'fold subset 1 h_ab ab_f'.
+8. Expand/fold definition with 'fold subset 1 h_ba ba_f'.
+9. Declare natural variable(s) with 'cv u'.
+10. Define formula/relation macro with 'def_r lemma ∀ u ( u ∈ A ⇔ u ∈ B )'.
+11. Open a sub-proof mission with 'mission lemma'.
+12. Strip quantifier / introduce witness with 'intro w w_iff'.
+13. Strip quantifier / introduce witness with 'intro ab_f w w_ab'.
+14. Strip quantifier / introduce witness with 'intro ba_f w w_ba'.
+15. Prove the active mission target with 'apply PC2 w_ab w_ba'.
+16. Define formula/relation macro with 'def_r ext ( ∀ u ( u ∈ A ⇔ u ∈ B ) ) ⇒ A = B'.
+17. Prove using axiom with 'ua ext extension'.
+18. Prove the active mission target with 'apply PC2 lemma ext'.
 ## Walkthrough
 ```itp
 mission goal

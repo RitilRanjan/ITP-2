@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2, QR2
 
 ## Hints
-1. Level 12: QR2 Inference Rule The 'QR2' rule is the existential counterpart to 'QR1'. It states that if 'φ ⇒ ψ' is proven, and the variable 'x' is not free in 'ψ' and not bound in 'φ', we can deduce '(∃x φ) ⇒ ψ'. Intuitively, if knowing 'φ' about an arbitrary 'x' implies a conclusion that doesn't depend on 'x', then just knowing that *some* 'x' satisfies 'φ' is enough to reach the same conclusion.
+1. The 'QR2' rule is the existential counterpart to 'QR1'. It states that if 'φ ⇒ ψ' is proven, and the variable 'x' is not free in 'ψ' and not bound in 'φ', we can deduce '(∃x φ) ⇒ ψ'. Intuitively, if knowing 'φ' about an arbitrary 'x' implies a conclusion that doesn't depend on 'x', then just knowing that *some* 'x' satisfies 'φ' is enough to reach the same conclusion.
 2. All the axioms and inference rules we have developed so far are called *logical axioms and logical inference rules* respectively. Together, they comprise the *deductive system*. You can safely assume that the deductive system which we are currently using will be fixed from now onwards since it used in almost entire of maths, computer science, every day life and infact anywhere logic is used. There may be other equivalent versions, for example instead of PC inference rules, there will be modus ponens, modus tolens, excluded middle etc.
 3. Declare natural variable(s) with 'cv x y'.
 4. Define formula/relation macro with 'def_r xx x = x'.
@@ -34,7 +34,6 @@ Environment 0 (root)
 7. Prove using inference rule with 'ir p1 PC2 xx'.
 8. Define formula/relation macro with 'def_r goal ( ∃ y ( y = y ) ) ⇒ x = x'.
 9. Prove using inference rule with 'ir goal QR2 p1'.
-
 ## Walkthrough
 ```itp
 cv x y

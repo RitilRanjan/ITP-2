@@ -30,13 +30,12 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 18: Uniquely existing We introduce the '∃!' quantifier, which stands for 'there exists exactly one' or 'uniquely existing'. You can type it by entering '2203' Option+X followed by '!', or simply copy-paste it. The statement '∃!x P(x)' asserts that there is one and only one 'x' that satisfies 'P(x)'. Logically, this means: 'There is some 'x' such that for any 'y', 'y' satisfies 'P' if and only if 'y = x''.
+1. We introduce the '∃!' quantifier, which stands for 'there exists exactly one' or 'uniquely existing'. You can type it by entering '2203' Option+X followed by '!', or simply copy-paste it. The statement '∃!x P(x)' asserts that there is one and only one 'x' that satisfies 'P(x)'. Logically, this means: 'There is some 'x' such that for any 'y', 'y' satisfies 'P' if and only if 'y = x''.
 2. Declare natural variable(s) with 'cv x y z'.
 3. Define formula/relation macro with 'def_r uniq_at "UniqAt pt1" ∃ pv1 ( pv1 = pt1 ∧ ∀ pv2 ( pv2 = pv1 ⇒ pv2 = pt1 ) )'.
 4. Define formula/relation macro with 'def_r base UniqAt x ⇔ UniqAt x'.
 5. Prove using inference rule with 'ir base PC2'.
 6. Expand/fold definition with 'fold uniq_at 2 base goal'.
-
 ## Walkthrough
 ```itp
 cv x y z

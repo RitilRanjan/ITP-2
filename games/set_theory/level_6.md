@@ -35,25 +35,23 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 6: Russell's Paradox
-2. In this level, we will prove that there is no 'set of all sets', also known as Russell's paradox.
-3. The goal is to prove that there does not exist a set A such that for all B, B belongs to A. The goal formula is '∄A ∀B (B∈A)'.
-4. Now instantiate the existential quantifier to a set U: 'intro P U'. Now P asserts '∀B (B∈U)'.
-5. Now we use the Axiom of Specification to define a set R of all sets that do not contain themselves.
-6. Now you have 'R∈R ⇔ (R∈U ∧ ¬(R∈R))' (thm1) and 'R∈U' (P). These logically imply ⊥ (f1).
-7. Define formula/relation macro with 'def_r goal ∄ A ∀ B ( B ∈ A )'.
-8. Open a sub-proof mission with 'mission goal'.
-9. Expand/fold definition with 'fold nexists sub_ex'.
-10. Start proof by contradiction with 'contra sub_ex ant1 bot1'.
-11. Apply double negation rule with 'neg- ant1 ex_u'.
-12. Strip quantifier / introduce witness with 'intro ex_u W univ_w'.
-13. Define formula/relation macro with 'def_r ex_r ∃ B ∀ x ( x ∈ B ⇔ ( x ∈ W ∧ ¬ ( x ∈ x ) ) )'.
-14. Prove using axiom with 'ua ex_r specification'.
-15. Strip quantifier / introduce witness with 'intro ex_r R def_r_all'.
-16. Strip quantifier / introduce witness with 'intro def_r_all R r_self'.
-17. Strip quantifier / introduce witness with 'intro univ_w R r_in_w'.
-18. Prove the active mission target with 'apply PC2 r_self r_in_w'.
-
+1. In this level, we will prove that there is no 'set of all sets', also known as Russell's paradox.
+2. The goal is to prove that there does not exist a set A such that for all B, B belongs to A. The goal formula is '∄A ∀B (B∈A)'.
+3. Now instantiate the existential quantifier to a set U: 'intro P U'. Now P asserts '∀B (B∈U)'.
+4. Now we use the Axiom of Specification to define a set R of all sets that do not contain themselves.
+5. Now you have 'R∈R ⇔ (R∈U ∧ ¬(R∈R))' (thm1) and 'R∈U' (P). These logically imply ⊥ (f1).
+6. Define formula/relation macro with 'def_r goal ∄ A ∀ B ( B ∈ A )'.
+7. Open a sub-proof mission with 'mission goal'.
+8. Expand/fold definition with 'fold nexists sub_ex'.
+9. Start proof by contradiction with 'contra sub_ex ant1 bot1'.
+10. Apply double negation rule with 'neg- ant1 ex_u'.
+11. Strip quantifier / introduce witness with 'intro ex_u W univ_w'.
+12. Define formula/relation macro with 'def_r ex_r ∃ B ∀ x ( x ∈ B ⇔ ( x ∈ W ∧ ¬ ( x ∈ x ) ) )'.
+13. Prove using axiom with 'ua ex_r specification'.
+14. Strip quantifier / introduce witness with 'intro ex_r R def_r_all'.
+15. Strip quantifier / introduce witness with 'intro def_r_all R r_self'.
+16. Strip quantifier / introduce witness with 'intro univ_w R r_in_w'.
+17. Prove the active mission target with 'apply PC2 r_self r_in_w'.
 ## Walkthrough
 ```itp
 def_r goal ∄ A ∀ B ( B ∈ A )

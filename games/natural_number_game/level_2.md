@@ -25,12 +25,11 @@ Environment 0 (root)
 - none
 
 ## Hints
-1. Level 2: Predecessor using Iota Welcome to Level 2! Here we introduce the axiom of injectivity for the successor function 'S', available as 'S_injective'. It states that 'S x = S y ⇒ x = y'.
+1. Welcome to Level 2! Here we introduce the axiom of injectivity for the successor function 'S', available as 'S_injective'. It states that 'S x = S y ⇒ x = y'.
 2. Your goal is to define the predecessor function 'P' and prove that '∀x P S x = x'. The theoretically correct way to define this is using the 'ι' (iota) operator for definite descriptions ('THE unique y'), because otherwise 'P' behaves like a multivalued function. To use 'ι' effectively, we will need the 'S_injective' axiom.
 3. Declare natural variable(s) with 'cv x y'.
 4. Define formula/relation macro with 'def_r goal S x = S y ⇒ x = y'.
 5. Prove using axiom with 'ua goal PA2'.
-
 ## Walkthrough
 ```itp
 cv x y

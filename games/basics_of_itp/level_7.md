@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 7: Equality is Symmetric To prove that equality is symmetric ('x=y ⇒ y=x'), you need an essential lemma from the 'E3' axiom. Remember that '=' itself is a binary relation! The 'E3' axiom applied to equality gives '(x₁=y₁ ∧ x₂=y₂) ⇒ (x₁=x₂ ⇒ y₁=y₂)'. Can you figure out what to substitute for 'x₁', 'y₁', 'x₂', and 'y₂' to help you prove 'y=x'? *Hint:* substitute 'x₁' with 'x', 'y₁' with 'y', 'x₂' with 'x', and 'y₂' with 'x' to get '(x=y ∧ x=x) ⇒ (x=x ⇒ y=x)'!
+1. To prove that equality is symmetric ('x=y ⇒ y=x'), you need an essential lemma from the 'E3' axiom. Remember that '=' itself is a binary relation! The 'E3' axiom applied to equality gives '(x₁=y₁ ∧ x₂=y₂) ⇒ (x₁=x₂ ⇒ y₁=y₂)'. Can you figure out what to substitute for 'x₁', 'y₁', 'x₂', and 'y₂' to help you prove 'y=x'? *Hint:* substitute 'x₁' with 'x', 'y₁' with 'y', 'x₂' with 'x', and 'y₂' with 'x' to get '(x=y ∧ x=x) ⇒ (x=x ⇒ y=x)'!
 2. Declare natural variable(s) with 'cv x y'.
 3. Define formula/relation macro with 'def_r xx x = x'.
 4. Prove using axiom with 'ua xx E1'.
@@ -34,7 +34,6 @@ Environment 0 (root)
 7. Define formula/relation macro with 'def_r goal x = y ⇒ y = x'.
 8. Prove using inference rule with 'ir goal PC2 xx e3'.
 9. Similarly try to prove 'S y = S x ⇒ S x = S y'.
-
 ## Walkthrough
 ```itp
 cv x y

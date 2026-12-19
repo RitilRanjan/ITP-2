@@ -29,7 +29,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 12: Schemas ('cfs', 'crs', 'intro2') In mathematics, we often prove theorems that follow a general pattern. Instead of re-proving them for every specific function or relation, we can prove a Schema. A schema is a placeholder for any arbitrary term/formula. 'cfs' creates a Function Schema, and 'crs' creates a Relation Schema.
+1. In mathematics, we often prove theorems that follow a general pattern. Instead of re-proving them for every specific function or relation, we can prove a Schema. A schema is a placeholder for any arbitrary term/formula. 'cfs' creates a Function Schema, and 'crs' creates a Relation Schema.
 2. Once a theorem involving a schema is proven, you can use the 'intro2' command to instantiate it! 'intro2' takes a schema theorem and replaces the schema symbol with a specific function or relation of your choice.
 3. If you wanted to instantiate this for a specific relation (e.g. equality), you would use 'intro2 goal ='.
 4. Declare natural variable(s) with 'cv x y'.
@@ -37,7 +37,6 @@ Environment 0 (root)
 6. Prove using inference rule with 'ir sch PC2'.
 7. Define formula/relation macro with 'def_r eqx "eqx pt1" pt1 = y'.
 8. Instantiate schema with 'is sch Psi eqx goal'.
-
 ## Walkthrough
 ```itp
 cv x y

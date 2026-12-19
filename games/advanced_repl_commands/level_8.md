@@ -29,7 +29,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 8: Logical Rewriting ('simp_l') The 'simp_l' command is used to rewrite logically equivalent formulas. If you have a proven definition or equivalence 'A ⇔ B', you can use 'simp_l' to replace occurrences of 'A' with 'B' (or vice-versa) inside a target formula.
+1. The 'simp_l' command is used to rewrite logically equivalent formulas. If you have a proven definition or equivalence 'A ⇔ B', you can use 'simp_l' to replace occurrences of 'A' with 'B' (or vice-versa) inside a target formula.
 2. Syntax 'simp_l <thm> [occ] [<target>] [<out>] [<equiv>]' - '<thm>': the equivalence theorem 'A ⇔ B' or definition you want to use. - '[occ]': which occurrence to replace (optional, defaults to all). - '<target>': the formula to rewrite. - '<out>': the name of the new rewritten formula.
 3. Just like other commands, the 0-argument and 1-argument rules apply! If you omit '<target>' and '<out>', it acts on the current goal formula in-place.
 4. Now prove this new goal by applying 'PC1' or 'auto', and the mission will close!
@@ -40,7 +40,6 @@ Environment 0 (root)
 9. Prove using inference rule with 'ir refl_q PC2'.
 10. Rewrite using equality/biconditional with 'simp_r h_iff 1 refl_q solved'.
 11. Prove the active mission target with 'apply PC2 solved'.
-
 ## Walkthrough
 ```itp
 def_r goal ( p ⇔ q ) ⇒ ( ( p ∨ r ) ⇔ ( q ∨ r ) )

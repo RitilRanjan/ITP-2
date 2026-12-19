@@ -143,9 +143,20 @@
     font-size: 13px;
     color: var(--muted);
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .level-item-title {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .level-tick {
+    color: var(--green);
+    font-weight: 800;
+    flex-shrink: 0;
   }
   .level-item:hover { color: var(--text); background: rgba(2,132,199,0.08); }
   .level-item.active {
@@ -183,7 +194,7 @@
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 14px 16px;
+    padding: 16px 18px;
   }
   .card h2 {
     margin: 0 0 10px 0;
@@ -192,6 +203,36 @@
     letter-spacing: 0.05em;
     color: var(--muted);
   }
+  .home-hero {
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .home-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .home-card h3 { margin: 0; font-size: 17px; color: var(--accent); }
+  .home-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .guide-wrap { max-width: 920px; line-height: 1.65; font-size: 14px; }
+  .guide-wrap h2 { color: var(--accent); margin-top: 22px; font-size: 17px; text-transform: none; letter-spacing: 0; }
+  .guide-wrap h3 { margin-top: 14px; font-size: 15px; }
+  .guide-wrap table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  .guide-wrap th, .guide-wrap td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+  .guide-wrap th { background: var(--panel-alt); }
+  .guide-wrap code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; background: var(--panel-alt); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
   .expr {
     font-family: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
     font-size: 13.5px;
@@ -296,10 +337,7 @@
     cursor: pointer;
   }
   .sym-btn:hover { border-color: var(--accent); }
-  .console-input-row {
-    display: flex;
-    gap: 8px;
-  }
+  .console-input-row { display: flex; gap: 8px; }
   .console-input-row input {
     flex: 1;
     padding: 9px 12px;
@@ -354,10 +392,15 @@
 <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">&#9776;</button>
 <aside>
   <div class="brand">
-    <span>Antigravity ITP</span>
+    <span style="cursor:pointer;" onclick="showHome()">Antigravity ITP</span>
     <button class="btn" id="themeBtn">Dark</button>
   </div>
   <div class="nav-section">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="btn" onclick="showHome()">Home</button>
+      <button class="btn" onclick="showGuide()">Guide</button>
+      <a class="btn" href="level_viewer.html" target="_blank">Level Viewer</a>
+    </div>
     <div class="nav-title">Creative Mode</div>
     <div class="theory-pills">
       <button class="btn" onclick="startCreative('FOL')">FOL</button>
@@ -365,19 +408,117 @@
       <button class="btn" onclick="startCreative('PA')">PA</button>
     </div>
     <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
-      <button class="btn" onclick="saveProgramLocal()">Save Local</button>
-      <button class="btn" onclick="loadProgramLocal()">Load Local</button>
-      <a class="btn" href="level_viewer.html" target="_blank">Level Viewer</a>
+      <button class="btn" onclick="saveProgramLocal()">Save State</button>
+      <button class="btn" onclick="loadProgramLocal()">Load State</button>
     </div>
   </div>
   <div class="nav-section" style="padding-bottom:6px;border-bottom:none;">
-    <div class="nav-title">Games (64 Levels)</div>
+    <div class="nav-title">Game Mode (64 Levels)</div>
   </div>
   <div id="gamesNav"></div>
 </aside>
 
 <main>
   <div id="statusBanner" class="loading-overlay">Loading WebAssembly theorem prover engine...</div>
+
+  <!-- HOME PAGE -->
+  <div id="homeView" class="home-hero" style="display:none;">
+    <div class="card">
+      <h1 style="margin:0 0 8px 0;font-size:26px;">Welcome to Antigravity ITP</h1>
+      <p style="margin:0 0 10px 0;font-size:14.5px;line-height:1.6;color:var(--muted);">
+        <strong>Antigravity ITP</strong> is an interactive theorem prover running directly in your browser via WebAssembly.
+        You can define custom mathematical notation, build proofs in <strong>First-Order Logic (FOL)</strong>,
+        <strong>Peano Arithmetic (PA)</strong>, and <strong>Zermelo–Fraenkel Set Theory (ZFC)</strong>, open sub-proofs,
+        and let the prover verify every step.
+      </p>
+      <p style="margin:0;font-size:14px;line-height:1.6;">
+        <strong>Getting Started:</strong> Click <strong>Game Mode</strong> below (or open <strong>Basics of ITP &rarr; Level 1</strong> in the left sidebar) to learn the prover step by step!
+      </p>
+    </div>
+
+    <div class="home-grid">
+      <div class="home-card">
+        <div>
+          <h3>Game Mode</h3>
+          <p>Learn by proving 64 progressive levels across <em>Basics of ITP</em>, <em>Advanced REPL Commands</em>, <em>Natural Number Game</em>, and <em>Set Theory</em>. Completed levels are saved with a green &#10003;.</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" onclick="startLevel('basics_of_itp', 1)">Start Basics of ITP &rarr; Level 1</button>
+        </div>
+      </div>
+
+      <div class="home-card">
+        <div>
+          <h3>Creative Mode</h3>
+          <p>Open an unconstrained mathematical sandbox in <strong>FOL</strong>, <strong>PA</strong>, or <strong>ZFC</strong>. Save and reload your workspaces or command histories locally in your browser.</p>
+        </div>
+        <div class="theory-pills">
+          <button class="btn btn-primary" onclick="startCreative('ZFC')">Open ZFC</button>
+          <button class="btn" onclick="startCreative('FOL')">Open FOL</button>
+          <button class="btn" onclick="startCreative('PA')">Open PA</button>
+        </div>
+      </div>
+
+      <div class="home-card">
+        <div>
+          <h3>Guide (User Manual)</h3>
+          <p>Read the mathematician's user manual covering variables, macros, schemas, axioms, inference rules, sub-proofs, and worked examples.</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" onclick="showGuide()">Open Guide</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE VIEW -->
+  <div id="guideView" class="card guide-wrap" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h1 style="margin:0;font-size:22px;">Antigravity ITP — Mathematician's User Manual</h1>
+      <button class="btn" onclick="showHome()">&larr; Back to Home</button>
+    </div>
+    <p>Welcome to <strong>Antigravity ITP</strong>, an interactive proof assistant for <strong>FOL</strong>, <strong>Peano Arithmetic (PA)</strong>, and <strong>ZFC Set Theory</strong>. You interact with it in a mathematical workspace by typing short commands—defining symbols, writing formulas in natural mathematical notation, opening sub-proofs just like on paper, and letting the prover verify every logical step.</p>
+
+    <h2>1. Core Concepts</h2>
+    <ul>
+      <li><strong>Workspaces &amp; Sub-Proofs (Environments):</strong> Think of your workspace as a stack of sheets of paper. Opening <code>mission</code> or <code>contra</code> places a fresh sheet on top with one target statement. The moment that target is proven, the sheet closes automatically and marks the parent statement proven.</li>
+      <li><strong>Formal Theories:</strong> <code>FOL</code> (equality <code>E1</code>–<code>E3</code>, quantifiers <code>Q1</code>–<code>Q2</code>, rules <code>QR1</code>, <code>QR2</code>, <code>PC</code>, <code>PC2</code>), <code>ZFC</code> (adds <code>∈</code> and 9 ZFC axioms/schemas), and <code>PA</code> (adds <code>0</code>, <code>S</code>, <code>PA1</code>, <code>PA2</code>, <code>PA_ind</code>).</li>
+      <li><strong>Natural vs. Assumed Variables:</strong> Natural variables (<code>cv</code>) are arbitrary and can be universally generalized. Assumed variables (introduced by <code>intro</code> on an existential <code>∃</code>) represent fixed witnesses.</li>
+    </ul>
+
+    <h2>2. Defining Symbols, Macros &amp; Schemas</h2>
+    <table>
+      <tr><th>Command</th><th>Purpose</th></tr>
+      <tr><td><code>cv v1 ... vn</code></td><td>Create natural variables.</td></tr>
+      <tr><td><code>cpv</code> / <code>cpt</code> / <code>cpu</code> / <code>cpf</code></td><td>Create placeholder variables, terms, non-variable terms, or formulas.</td></tr>
+      <tr><td><code>cdv</code> / <code>cdt</code> / <code>cdu</code> / <code>cdf</code></td><td>Create distinct placeholders (for use inside repetition placeholders).</td></tr>
+      <tr><td><code>cR r pattern</code></td><td>Create a repetition placeholder (repeated 0 or more times).</td></tr>
+      <tr><td><code>def_f nick ["sig"] [def]</code></td><td>Define a term, function macro, term schema, or function schema.</td></tr>
+      <tr><td><code>def_r nick ["sig"] [def]</code></td><td>Define a formula, relation macro, formula schema, or relation schema.</td></tr>
+      <tr><td><code>priority nick x</code></td><td>Change operator precedence (default <code>0</code>; higher binds tighter).</td></tr>
+    </table>
+
+    <h2>3. Proving &amp; Structuring Proofs</h2>
+    <table>
+      <tr><th>Command</th><th>Purpose</th></tr>
+      <tr><td><code>ua f axiom</code></td><td>Prove formula <code>f</code> using an axiom (<code>E1</code>–<code>E3</code>, <code>Q1</code>–<code>Q2</code>, ZFC, or PA).</td></tr>
+      <tr><td><code>ir f rule [p1 ...]</code></td><td>Prove <code>f</code> from proven premises using <code>PC</code>, <code>PC2</code>, <code>QR1</code>, or <code>QR2</code>.</td></tr>
+      <tr><td><code>mission f</code> / <code>contra f nf bot</code></td><td>Open a sub-proof for <code>f</code> (directly or by contradiction).</td></tr>
+      <tr><td><code>imply f1 f2</code> / <code>split f1 f2</code> / <code>iff f1 f2</code></td><td>Decompose implication, conjunction, or biconditional mission targets.</td></tr>
+      <tr><td><code>left f1</code> / <code>right f2</code></td><td>Choose left or right branch of a disjunction target.</td></tr>
+      <tr><td><code>apply ax_or_rule [...]</code></td><td>Prove the active mission target directly.</td></tr>
+      <tr><td><code>apply2 QR1|QR2 new_t [v]</code> / <code>apply3 imp new_t</code></td><td>Reduce quantified implication or backward Modus Ponens on the active target.</td></tr>
+      <tr><td><code>intro [f] var_or_term out</code></td><td>Instantiate <code>∀</code>, witness <code>∃</code>, or strip quantifiers from the active target.</td></tr>
+      <tr><td><code>and</code> / <code>or</code> / <code>neg+</code> / <code>neg-</code></td><td>Extract conjuncts/disjuncts or add/remove double negation <code>¬¬</code>.</td></tr>
+      <tr><td><code>fold</code> / <code>is</code> / <code>st</code> / <code>cb</code> / <code>ca</code> / <code>simp_l</code> / <code>simp_r</code></td><td>Expand macros, instantiate schemas, substitute variables, or rewrite equals.</td></tr>
+      <tr><td><code>auto f</code> / <code>search f [sec] [limit]</code></td><td>Automated prover and bounded forward graph search.</td></tr>
+      <tr><td><code>epsilon</code> / <code>iota</code></td><td>Hilbert's <code>ε</code> and Russell's <code>ι</code> description operators.</td></tr>
+      <tr><td><code>occ</code> / <code>print</code> / <code>state</code> / <code>do</code> / <code>reorganise</code></td><td>Inspect occurrences, draw AST trees, view state, or delete unreferenced symbols.</td></tr>
+      <tr><td><code>undo</code> / <code>redo</code> / <code>save</code> / <code>load</code> / <code>show</code> / <code>save_h</code> / <code>load_h</code> / <code>show_h</code></td><td>Undo/redo and browser-persisted state/history management.</td></tr>
+    </table>
+  </div>
+
+  <!-- WORKSPACE (GAME MODE / CREATIVE MODE) -->
   <div id="workspace" style="display:none;flex-direction:column;gap:14px;">
     <div class="topbar">
       <div>
@@ -388,7 +529,8 @@
         <span class="badge" id="theoryBadge">ZFC</span>
         <button class="btn" id="undoBtn" onclick="execCmd('undo')">Undo</button>
         <button class="btn" id="redoBtn" onclick="execCmd('redo')">Redo</button>
-        <button class="btn" onclick="execCmd('help')">Help</button>
+        <button class="btn" onclick="showGuide()">Guide</button>
+        <button class="btn" onclick="execCmd('help')">CLI Help</button>
       </div>
     </div>
 
@@ -442,7 +584,7 @@ const COMMANDS = [
   "fold","is","st","cb","ca","cnf","dnf","auto","search",
   "simp_l","simp_r","mission","contra","exit","intro","neg+","neg-",
   "and","or","split","iff","left","right","imply","df","do","reorganise",
-  "priority","occ","print","state","undo","redo","help"
+  "priority","occ","print","state","save","load","show","save_h","load_h","show_h","undo","redo","help"
 ];
 const GAME_LABELS = {
   basics_of_itp: "Basics of ITP",
@@ -459,6 +601,22 @@ let activeHints = [];
 let shownHintCount = 1;
 let cmdHistory = [];
 let cmdHistPos = 0;
+let currentTheory = "ZFC";
+
+function getCompletedSet() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem("itp_completed_levels") || "[]"));
+  } catch { return new Set(); }
+}
+function markLevelCompleted(gameId, levelNum) {
+  const s = getCompletedSet();
+  const key = `${gameId}:${levelNum}`;
+  if (!s.has(key)) {
+    s.add(key);
+    localStorage.setItem("itp_completed_levels", JSON.stringify([...s]));
+    renderCatalog();
+  }
+}
 
 function escHtml(s) {
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -497,7 +655,17 @@ function formatHint(h) {
   });
 }
 
+function setActiveView(view) {
+  document.getElementById("homeView").style.display = (view === "home") ? "flex" : "none";
+  document.getElementById("guideView").style.display = (view === "guide") ? "block" : "none";
+  document.getElementById("workspace").style.display = (view === "workspace") ? "flex" : "none";
+}
+
+function showHome() { setActiveView("home"); }
+function showGuide() { setActiveView("guide"); }
+
 function renderCatalog() {
+  const done = getCompletedSet();
   const nav = document.getElementById("gamesNav");
   nav.innerHTML = catalog.map((g, gi) => `
     <div class="game-group ${g.id === activeGame ? "open" : ""}" id="gg-${gi}">
@@ -506,22 +674,30 @@ function renderCatalog() {
         <span>${g.levels.length}</span>
       </div>
       <div class="level-list">
-        ${g.levels.map(lv => `
-          <div class="level-item ${g.id === activeGame && lv.num === activeLevelNum ? "active" : ""}"
-               onclick="startLevel('${escHtml(g.id)}', ${lv.num})">
-            ${escHtml(lv.title)}
-          </div>
-        `).join("")}
+        ${g.levels.map(lv => {
+          const isDone = done.has(`${g.id}:${lv.num}`);
+          return `
+            <div class="level-item ${g.id === activeGame && lv.num === activeLevelNum ? "active" : ""}"
+                 onclick="startLevel('${escHtml(g.id)}', ${lv.num})">
+              <span class="level-item-title">${escHtml(lv.title)}</span>
+              ${isDone ? `<span class="level-tick" title="Completed">&#10003;</span>` : ""}
+            </div>
+          `;
+        }).join("")}
       </div>
     </div>
   `).join("");
 }
 
 function renderState(st) {
-  document.getElementById("theoryBadge").textContent = st.theory;
+  currentTheory = st.theory || currentTheory;
+  document.getElementById("theoryBadge").textContent = currentTheory;
   document.getElementById("undoBtn").disabled = !st.can_undo;
   document.getElementById("redoBtn").disabled = !st.can_redo;
   document.getElementById("clearedBanner").style.display = st.cleared ? "flex" : "none";
+  if (st.cleared && activeGame && activeLevelNum > 0) {
+    markLevelCompleted(activeGame, activeLevelNum);
+  }
 
   const stackEl = document.getElementById("envStack");
   stackEl.innerHTML = st.env_stack.map(frame => `
@@ -563,6 +739,9 @@ function startCreative(theory) {
   activeGame = null;
   activeLevelNum = 0;
   activeHints = [];
+  cmdHistory = [];
+  cmdHistPos = 0;
+  setActiveView("workspace");
   document.getElementById("goalsCard").style.display = "none";
   document.getElementById("hintsCard").style.display = "none";
   document.getElementById("subtitle").textContent = "Creative Workspace";
@@ -580,6 +759,9 @@ function startLevel(gameId, levelNum) {
   activeLevelNum = levelNum;
   activeHints = res.hints || [];
   shownHintCount = Math.min(1, activeHints.length);
+  cmdHistory = [];
+  cmdHistPos = 0;
+  setActiveView("workspace");
 
   document.getElementById("subtitle").textContent = GAME_LABELS[gameId] || gameId;
   document.getElementById("pageTitle").textContent = res.title;
@@ -619,8 +801,74 @@ function goNextLevel() {
   if (g && activeLevelNum < g.levels.length) startLevel(activeGame, activeLevelNum + 1);
 }
 
+function handleWebPersistenceCmd(line) {
+  const parts = line.trim().split(/\s+/);
+  const op = parts[0];
+  if (!["save","load","show","save_h","load_h","show_h"].includes(op)) return false;
+  if (activeGame) {
+    appendLog(line, `Command '${op}' is disabled in Game Mode.`, true);
+    return true;
+  }
+  if (op === "save") {
+    saveProgramLocal(parts[1]);
+    return true;
+  }
+  if (op === "load") {
+    loadProgramLocal(parts[1]);
+    return true;
+  }
+  if (op === "show") {
+    const rows = Object.keys(localStorage).filter(k => k.startsWith("itp_prog_")).map(k => {
+      try {
+        const obj = JSON.parse(localStorage.getItem(k));
+        return `- ${k.slice(9)} (${obj.theory || "?"}, ${obj.time || ""})`;
+      } catch { return `- ${k.slice(9)}`; }
+    });
+    appendLog(line, rows.length ? rows.join("\n") : "(No saved states in browser localStorage)", false);
+    return true;
+  }
+  if (op === "save_h") {
+    const name = parts[1] || window.prompt("Save command history under name:", "my_history");
+    if (!name) return true;
+    localStorage.setItem("itp_hist_" + name, JSON.stringify({
+      theory: currentTheory,
+      time: new Date().toLocaleString(),
+      commands: cmdHistory.filter(c => !["save","load","show","save_h","load_h","show_h","undo","redo"].includes(c.split(/\s+/)[0]))
+    }));
+    appendLog(line, `Saved command history '${name}' (${currentTheory}) to browser localStorage.`, false);
+    return true;
+  }
+  if (op === "show_h") {
+    const rows = Object.keys(localStorage).filter(k => k.startsWith("itp_hist_")).map(k => {
+      try {
+        const obj = JSON.parse(localStorage.getItem(k));
+        return `- ${k.slice(9)} (${obj.theory || "?"}, ${obj.time || ""})`;
+      } catch { return `- ${k.slice(9)}`; }
+    });
+    appendLog(line, rows.length ? rows.join("\n") : "(No saved command histories in browser localStorage)", false);
+    return true;
+  }
+  if (op === "load_h") {
+    const keys = Object.keys(localStorage).filter(k => k.startsWith("itp_hist_")).map(k => k.slice(9));
+    const name = parts[1] || window.prompt("Saved histories: " + (keys.join(", ") || "(none)") + "\nEnter name to replay:");
+    if (!name) return true;
+    const raw = localStorage.getItem("itp_hist_" + name);
+    if (!raw) { appendLog(line, `No saved history named '${name}'.`, true); return true; }
+    const obj = JSON.parse(raw);
+    if (obj.theory && obj.theory !== currentTheory) {
+      appendLog(line, `History '${name}' uses ${obj.theory}, but active workspace uses ${currentTheory}.`, true);
+      return true;
+    }
+    for (const c of (obj.commands || [])) execCmd(c);
+    appendLog(line, `Replayed ${(obj.commands || []).length} command(s) from '${name}'.`, false);
+    return true;
+  }
+  return false;
+}
+
 function execCmd(line) {
   if (!line || !line.trim()) return;
+  if (handleWebPersistenceCmd(line)) return;
   const res = JSON.parse(ITP.run_cmd(line));
   if (res.ok) {
     appendLog(line, res.output || "OK", false);
@@ -680,32 +928,47 @@ function openObjPopover(ev, name, isFormula, isProven, inMission) {
   pop.style.display = "flex";
 }
 
-function saveProgramLocal() {
-  const name = window.prompt("Save program locally under name:", "my_proof");
+function saveProgramLocal(optName) {
+  const name = optName || window.prompt("Save workspace state under name:", "my_proof");
   if (!name) return;
+  if (localStorage.getItem("itp_prog_" + name)) {
+    if (!window.confirm(`State '${name}' already exists in localStorage. Overwrite?`)) return;
+  }
   const res = JSON.parse(ITP.export_state_b64());
   if (!res.ok) { alert("Save failed: " + res.error); return; }
-  localStorage.setItem("itp_prog_" + name, res.b64);
-  appendLog("save " + name, "Saved to browser localStorage.", false);
+  localStorage.setItem("itp_prog_" + name, JSON.stringify({
+    b64: res.b64,
+    theory: currentTheory,
+    time: new Date().toLocaleString()
+  }));
+  appendLog("save " + name, `Saved '${name}' (${currentTheory}) to browser localStorage.`, false);
 }
 
-function loadProgramLocal() {
+function loadProgramLocal(optName) {
   const keys = Object.keys(localStorage).filter(k => k.startsWith("itp_prog_")).map(k => k.slice(9));
-  const name = window.prompt("Saved local programs: " + (keys.join(", ") || "(none)") + "\nEnter name to load:");
+  const name = optName || window.prompt("Saved local states: " + (keys.join(", ") || "(none)") + "\nEnter name to load:");
   if (!name) return;
-  const b64 = localStorage.getItem("itp_prog_" + name);
-  if (!b64) { alert("No saved program named '" + name + "'"); return; }
+  const raw = localStorage.getItem("itp_prog_" + name);
+  if (!raw) { alert("No saved state named '" + name + "'"); return; }
+  let b64 = raw;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.b64) b64 = parsed.b64;
+  } catch {}
   const res = JSON.parse(ITP.import_state_b64(b64));
   if (!res.ok) { alert("Load failed: " + res.error); return; }
   activeGame = null;
+  activeLevelNum = 0;
+  setActiveView("workspace");
   document.getElementById("goalsCard").style.display = "none";
   document.getElementById("hintsCard").style.display = "none";
+  document.getElementById("subtitle").textContent = "Creative Workspace";
   document.getElementById("pageTitle").textContent = "Loaded: " + name;
+  renderCatalog();
   renderState(res.state);
-  appendLog("load " + name, "Loaded from browser localStorage.", false);
+  appendLog("load " + name, `Loaded '${name}' from browser localStorage.`, false);
 }
 
-// Init UI chrome
 document.getElementById("themeBtn").addEventListener("click", () => {
   const isDark = document.body.classList.toggle("dark");
   document.getElementById("themeBtn").textContent = isDark ? "Light" : "Dark";
@@ -758,7 +1021,6 @@ document.getElementById("cmdInput").addEventListener("keydown", e => {
   }
 });
 
-// Boot WebAssembly module
 if (window.location.protocol === "file:") {
   document.getElementById("statusBanner").innerHTML =
     "Browsers block WebAssembly <code>fetch()</code> over <code>file://</code>. Run <code>python3 -m http.server 8000 --directory docs</code> locally and open <code>http://localhost:8000</code>, or open via GitHub Pages.";
@@ -766,9 +1028,10 @@ if (window.location.protocol === "file:") {
   createITPModule().then(mod => {
     ITP = mod;
     catalog = JSON.parse(ITP.get_games_catalog());
+    ITP.init_creative("ZFC");
     document.getElementById("statusBanner").style.display = "none";
-    document.getElementById("workspace").style.display = "flex";
-    startCreative("ZFC");
+    renderCatalog();
+    showHome();
   }).catch(err => {
     document.getElementById("statusBanner").textContent = "Failed to load WASM engine: " + err;
   });

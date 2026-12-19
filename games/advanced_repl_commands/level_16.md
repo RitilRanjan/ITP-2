@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 15: Explicit Substitutions ('st', 'sf', 'sb', 'sa') Sometimes you want to explicitly substitute variables inside a formula or term without relying on axioms like 'Q1'.
+1. Sometimes you want to explicitly substitute variables inside a formula or term without relying on axioms like 'Q1'.
 2. - 'st': Substitute variable in a Term. Syntax: 'st <term> <var_to_replace> <new_term> [<out>]' - 'sf': Substitute a *Free* variable in a Formula. Syntax: 'sf <formula> <var_to_replace> <new_term> [<out>]'
 3. - 'sb': Substitute a *Bound* variable in a Formula (renaming a quantifier variable). Syntax: 'sb <formula> <old_bound_var> <new_var> [<out>]' - 'sa': Substitute *All* (both Free and Bound) variables in a Formula.
 4. Note: 'sf' automatically checks for *variable capture*. If substituting a term would cause one of its free variables to accidentally become bound by a quantifier in the formula, the command will fail safely.
@@ -36,7 +36,6 @@ Environment 0 (root)
 9. Assume antecedent and set consequent as target with 'imply h_allx g_ally'.
 10. Substitute variable with 'cb x y h_allx h_ally'.
 11. Prove the active mission target with 'apply PC2 h_ally'.
-
 ## Walkthrough
 ```itp
 cv x y

@@ -51,26 +51,24 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 8: Every set includes empty set
-2. In this level, we will prove that the empty set is a subset of every set. The goal is '∅ ⊆ A'.
-3. First, note that the existence of the empty set has already been proven for you. You have the theorem 'thm_empty: ∀x (x∉∅)' available.
-4. Start by setting up a mission for the goal: 'mission goal'.
-5. Expand the definition of subset in your goal to see what you need to prove: 'simp_l "subseteq" goal'.
-6. Your goal is now '∀?v1 (?v1∈∅ ⇒ ?v1∈A)'. Introduce an arbitrary element to prove this universal statement: 'intro x_new g2'.
-7. You now need to prove 'g2: x_new∈∅ ⇒ x_new∈A'.
-8. Now let's use our existing theorem. Instantiate 'thm_empty' with our arbitrary element 'x_new': 'intro thm_empty x_new lem1'.
-9. This gives you 'lem1: x_new ∉ ∅'. Expand the definition of 'notin' to reveal the negation: 'simp_l "notin" lem1'.
-10. Now you have 'lem1: ¬(x_new∈∅)'. Recall that in logic, a false statement implies anything! Since 'x_new∈∅' is false (as proven by 'lem1'), the implication 'x_new∈∅ ⇒ x_new∈A' is vacuously true.
-11. Use propositional logic (PC1) to prove 'g2' directly from 'lem1': 'apply g2 PC1 lem1'.
-12. Congratulations! You have proven that the empty set is a subset of any set A.
-13. Define formula/relation macro with 'def_r goal ∅ ⊆ A'.
-14. Open a sub-proof mission with 'mission goal'.
-15. Expand/fold definition with 'fold subseteq sub_goal'.
-16. Strip quantifier / introduce witness with 'intro x_new g2'.
-17. Strip quantifier / introduce witness with 'intro thm_empty x_new lem1'.
-18. Expand/fold definition with 'fold notin 1 lem1 lem1_neg'.
-19. Prove the active mission target with 'apply PC2 lem1_neg'.
-
+1. In this level, we will prove that the empty set is a subset of every set. The goal is '∅ ⊆ A'.
+2. First, note that the existence of the empty set has already been proven for you. You have the theorem 'thm_empty: ∀x (x∉∅)' available.
+3. Start by setting up a mission for the goal: 'mission goal'.
+4. Expand the definition of subset in your goal to see what you need to prove: 'simp_l "subseteq" goal'.
+5. Your goal is now '∀?v1 (?v1∈∅ ⇒ ?v1∈A)'. Introduce an arbitrary element to prove this universal statement: 'intro x_new g2'.
+6. You now need to prove 'g2: x_new∈∅ ⇒ x_new∈A'.
+7. Now let's use our existing theorem. Instantiate 'thm_empty' with our arbitrary element 'x_new': 'intro thm_empty x_new lem1'.
+8. This gives you 'lem1: x_new ∉ ∅'. Expand the definition of 'notin' to reveal the negation: 'simp_l "notin" lem1'.
+9. Now you have 'lem1: ¬(x_new∈∅)'. Recall that in logic, a false statement implies anything! Since 'x_new∈∅' is false (as proven by 'lem1'), the implication 'x_new∈∅ ⇒ x_new∈A' is vacuously true.
+10. Use propositional logic (PC1) to prove 'g2' directly from 'lem1': 'apply g2 PC1 lem1'.
+11. Congratulations! You have proven that the empty set is a subset of any set A.
+12. Define formula/relation macro with 'def_r goal ∅ ⊆ A'.
+13. Open a sub-proof mission with 'mission goal'.
+14. Expand/fold definition with 'fold subseteq sub_goal'.
+15. Strip quantifier / introduce witness with 'intro x_new g2'.
+16. Strip quantifier / introduce witness with 'intro thm_empty x_new lem1'.
+17. Expand/fold definition with 'fold notin 1 lem1 lem1_neg'.
+18. Prove the active mission target with 'apply PC2 lem1_neg'.
 ## Walkthrough
 ```itp
 def_r goal ∅ ⊆ A

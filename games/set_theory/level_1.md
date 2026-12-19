@@ -25,7 +25,7 @@ Environment 0 (root)
 - QR1, QR2, PC, PC1, PC2
 
 ## Hints
-1. Level 1: This game has been mostly inspired from the book *Naive Set Theory* by *Paul R Halmos*. You can basically think of this as the foundation of the almost all the mathematics.
+1. This game has been mostly inspired from the book *Naive Set Theory* by *Paul R Halmos*. You can basically think of this as the foundation of the almost all the mathematics.
 2. It is highly advised that you complete 'basics of ITP' and 'advanced REPL commands' game before this. If you felt that advanced REPL commands look unnecessarily complicated, you will understand here how useful they are.
 3. We will be dealing with the axioms of Zermelo-Fraenkel-Choice Set Theory. There are just 9 axioms but it is amazing that nearly all of mathematics can be described from it. You will see how complicated will things become with time.
 4. Instructions: The first non-logical axiom of *ZFC* is Axiom of Extension which basically states that *2 sets are equal iff both of them contain the exact same elements.*
@@ -36,7 +36,6 @@ Environment 0 (root)
 9. Define formula/relation macro with 'def_r goal ( ∀ x ( x ∈ A ⇔ x ∈ B ) ) ⇒ A = B'.
 10. Prove using axiom with 'ua goal extension'.
 11. *Tip:* The correct way to study pure mathematics is to maintain a good balance of intuition and rigor. Rigor is what you follow blindly, what you always seek, then intuition is something which come naturally to you once you just open the doors.
-
 ## Walkthrough
 ```itp
 cv x A B

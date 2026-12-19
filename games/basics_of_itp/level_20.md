@@ -27,7 +27,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 20: User defined relations Just like functions, defining your own relations is crucial for setting up custom mathematical constraints (such as 'is greater than' or 'is a subset of'). The prover allows you to define your own relations using the 'def_r' command! We are going to define a new unary relation 'is_zero(x)' that simply checks if 'x' equals itself (a trivial relation for the sake of practice!).
+1. Just like functions, defining your own relations is crucial for setting up custom mathematical constraints (such as 'is greater than' or 'is a subset of'). The prover allows you to define your own relations using the 'def_r' command! We are going to define a new unary relation 'is_zero(x)' that simply checks if 'x' equals itself (a trivial relation for the sake of practice!).
 2. The syntax to define a new relation is: 'def_r <name> "<pattern>" <definition>' For example, to define a completely new binary relation 'R(x, y) ⇔ x=y', you would type: 'def_r R "R ?t1 ?t2" ?t1= ?t2'. To define our required unary relation 'is_zero(x) ⇔ x=x', simply type: 'def_r is_zero "is_zero ?t1" ?t1= ?t1'.
 3. Now that you have defined 'is_zero', you can use the 'fold' command to logically unfold its definition in any formula! The syntax is exactly the same: 'simp_l is_zero [<occurrences>] <target> [<out>] [<equiv>]'. Let's prove a simple identity demonstrating this unfolding: 'is_zero x ⇔ x = x'.
 4. Declare natural variable(s) with 'cv x'.
@@ -35,7 +35,6 @@ Environment 0 (root)
 6. Define formula/relation macro with 'def_r base same_self x ⇔ same_self x'.
 7. Prove using inference rule with 'ir base PC2'.
 8. Expand/fold definition with 'fold same_self 2 base goal'.
-
 ## Walkthrough
 ```itp
 cv x

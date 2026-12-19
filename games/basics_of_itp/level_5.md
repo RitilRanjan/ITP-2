@@ -30,7 +30,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 5: Propositional Calculus Inference rules Inference Rules: An inference rule is a logical tool that allows us to derive a new true formula from one or more already proven true formulas (called premises). While axioms are unconditionally true, inference rules represent valid steps of reasoning. Their general syntax in this prover is 'apply <target_formula> <rule_name> <premise_1> <premise_2> ...'.
+1. Inference Rules: An inference rule is a logical tool that allows us to derive a new true formula from one or more already proven true formulas (called premises). While axioms are unconditionally true, inference rules represent valid steps of reasoning. Their general syntax in this prover is 'apply <target_formula> <rule_name> <premise_1> <premise_2> ...'.
 2. The 'PC1' and 'PC2' inference rules break down every atomic subformula in the 1st order formula into propositional variables, thus creating a propositional formula such that similar atomic subformulas become similar propositional variables.
 3. Internal Mechanism: When you apply 'PC1' or 'PC2', the prover replaces each unique atomic formula with a boolean variable (like 'p', 'q', 'r'). Then, it checks if '(Premise_1 ∧ Premise_2 ...) ⇒ Target' is a *tautology* (always true) using truth tables or SAT solvers. If it is, the target formula is successfully proven!
 4. Now, prove the intermediate formula by applying 'E3': 'ua f1 E3'. Finally, use 'PC1' or 'PC2' to prove the goal formula from our proven premise 'f1': 'apply goal PC1 f1'. *Explanation:* The prover breaks this down into propositional logic: does '((p ∧ p) ⇒ (q ⇒ r))' imply '(p ⇒ (q ⇒ r))'? Yes, it's a tautology! So 'PC1' succeeds.
@@ -41,7 +41,6 @@ Environment 0 (root)
 9. Prove using axiom with 'ua e3 E3'.
 10. Define formula/relation macro with 'def_r goal x = y ⇒ ( x ∈ x ⇒ y ∈ y )'.
 11. Prove using inference rule with 'ir goal PC2 e3'.
-
 ## Walkthrough
 ```itp
 cv x y

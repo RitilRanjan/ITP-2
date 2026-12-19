@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 6: PC Inference Rule 2 Now we have a challenge for you to prove a complicated statement: '(x=y ∧ y=z) ⇒ ((x=x ∨ y=z) ⇒ (x=y ∨ z=z))'.
+1. Now we have a challenge for you to prove a complicated statement: '(x=y ∧ y=z) ⇒ ((x=x ∨ y=z) ⇒ (x=y ∨ z=z))'.
 2. The OR Operator: The '∨' (OR) symbol is a binary connective that evaluates to true if at least one of its subformulas is true. To type it: - Mac: Type the hex code '2228' while holding the Option button. - Windows: Use Alt + hex code, or Android long press. - Or, simply copy and paste it from here: '∨'.
 3. Strategy: You need to 1st prove '(x=y ∧ y=z) ⇒ (x=x ∧ x=y ∧ y=z ∧ z=z)' so that you can use E3 axiom.
 4. Operator Precedence: Since there are a lot of operators, it is necessary to keep operator precedence in mind. It is unary function > binary function > higher arity functions > unary relation > binary relation > higher arity relations > negation symbol > binary connectives. Within the same precedence, order goes from left to right(eg:- x=x ∧ y=y ∨ z=z will mean ((x=x ∧ y=y) ∨ z=z). You can write this precedence order in some copy. This is what we usually follow in mathematics.
@@ -34,7 +34,6 @@ Environment 0 (root)
 7. Prove using axiom with 'ua zz E1'.
 8. Define formula/relation macro with 'def_r goal ( x = y ∧ y = z ) ⇒ ( ( x = x ∨ y = z ) ⇒ ( x = y ∨ z = z ) )'.
 9. Prove using inference rule with 'ir goal PC2 zz'.
-
 ## Walkthrough
 ```itp
 cv x y z

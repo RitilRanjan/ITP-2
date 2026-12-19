@@ -31,34 +31,32 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 7: Empty Set
-2. In this level, we will prove the existence of the empty set. We will prove that there exists a set A that contains no elements: '∃A ∀x (x∉A)'.
-3. We can prove this by using the Axiom of Specification to construct a set of all elements that are not equal to themselves.
-4. Now we write our specification formula: 'def_r thm1 ∃A ∀x (x∈A ⇔ (x∈B ∧ x≠x))'.
-5. Apply the specification axiom to prove this: 'ua thm1 specification'.
-6. Now start a mission to prove our goal: 'mission goal'.
-7. Expand our goal so it uses standard notation: 'simp_l "notin" g3'. The goal is now '¬(y∈S)'.
-8. Expand 'neq' in our theorem to see the standard notation: 'simp_l "neq" thm1_y'. This yields 'y∈S ⇔ (y∈B ∧ ¬(y=y))'.
-9. We know from Axiom E1 that every element is equal to itself. Claim this: 'def_r E1y y=y' and prove it: 'ua E1y E1'.
-10. Now we have 'thm1_y: y∈S ⇔ (y∈B ∧ ¬(y=y))' and 'E1y: y=y'. These imply '¬(y∈S)' (which is 'g3').
-11. Apply propositional logic to close the mission: 'apply g3 PC1 thm1_y E1y'.
-12. Congratulations! You have proven the existence of the empty set.
-13. To define the empty set notation for future use, you can write: 'def_f "∅" ε ?v1 ∀?v2 (?v2 ∉ ?v1)'.
-14. Declare natural variable(s) with 'cv B A x'.
-15. Define formula/relation macro with 'def_r ex_s ∃ A ∀ x ( x ∈ A ⇔ ( x ∈ B ∧ ¬ ( x = x ) ) )'.
-16. Prove using axiom with 'ua ex_s specification'.
-17. Strip quantifier / introduce witness with 'intro ex_s S all_s'.
-18. Define formula/relation macro with 'def_r goal ∃ A ∀ x ( x ∉ A )'.
-19. Open a sub-proof mission with 'mission goal'.
-20. Strip quantifier / introduce witness with 'intro S g2'.
-21. Open a sub-proof mission with 'mission g2'.
-22. Strip quantifier / introduce witness with 'intro y g3'.
-23. Expand/fold definition with 'fold notin'.
-24. Strip quantifier / introduce witness with 'intro all_s y sy'.
-25. Define formula/relation macro with 'def_r ey y = y'.
-26. Prove using axiom with 'ua ey E1'.
-27. Prove the active mission target with 'apply PC2 sy ey'.
-
+1. In this level, we will prove the existence of the empty set. We will prove that there exists a set A that contains no elements: '∃A ∀x (x∉A)'.
+2. We can prove this by using the Axiom of Specification to construct a set of all elements that are not equal to themselves.
+3. Now we write our specification formula: 'def_r thm1 ∃A ∀x (x∈A ⇔ (x∈B ∧ x≠x))'.
+4. Apply the specification axiom to prove this: 'ua thm1 specification'.
+5. Now start a mission to prove our goal: 'mission goal'.
+6. Expand our goal so it uses standard notation: 'simp_l "notin" g3'. The goal is now '¬(y∈S)'.
+7. Expand 'neq' in our theorem to see the standard notation: 'simp_l "neq" thm1_y'. This yields 'y∈S ⇔ (y∈B ∧ ¬(y=y))'.
+8. We know from Axiom E1 that every element is equal to itself. Claim this: 'def_r E1y y=y' and prove it: 'ua E1y E1'.
+9. Now we have 'thm1_y: y∈S ⇔ (y∈B ∧ ¬(y=y))' and 'E1y: y=y'. These imply '¬(y∈S)' (which is 'g3').
+10. Apply propositional logic to close the mission: 'apply g3 PC1 thm1_y E1y'.
+11. Congratulations! You have proven the existence of the empty set.
+12. To define the empty set notation for future use, you can write: 'def_f "∅" ε ?v1 ∀?v2 (?v2 ∉ ?v1)'.
+13. Declare natural variable(s) with 'cv B A x'.
+14. Define formula/relation macro with 'def_r ex_s ∃ A ∀ x ( x ∈ A ⇔ ( x ∈ B ∧ ¬ ( x = x ) ) )'.
+15. Prove using axiom with 'ua ex_s specification'.
+16. Strip quantifier / introduce witness with 'intro ex_s S all_s'.
+17. Define formula/relation macro with 'def_r goal ∃ A ∀ x ( x ∉ A )'.
+18. Open a sub-proof mission with 'mission goal'.
+19. Strip quantifier / introduce witness with 'intro S g2'.
+20. Open a sub-proof mission with 'mission g2'.
+21. Strip quantifier / introduce witness with 'intro y g3'.
+22. Expand/fold definition with 'fold notin'.
+23. Strip quantifier / introduce witness with 'intro all_s y sy'.
+24. Define formula/relation macro with 'def_r ey y = y'.
+25. Prove using axiom with 'ua ey E1'.
+26. Prove the active mission target with 'apply PC2 sy ey'.
 ## Walkthrough
 ```itp
 cv B A x

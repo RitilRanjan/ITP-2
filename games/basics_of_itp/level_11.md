@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2, QR1
 
 ## Hints
-1. Level 11: QR1 Inference Rule The 'QR1' rule relates implication and universal quantification. It states that if 'ψ ⇒ φ' is a proven formula, and the variable 'x' is not free in 'ψ' and not bound in 'φ', then we can deduce 'ψ ⇒ (∀x φ)'. Intuitively, if a condition that doesn't depend on 'x' implies a statement about 'x', then it implies that the statement holds for all 'x'.
+1. The 'QR1' rule relates implication and universal quantification. It states that if 'ψ ⇒ φ' is a proven formula, and the variable 'x' is not free in 'ψ' and not bound in 'φ', then we can deduce 'ψ ⇒ (∀x φ)'. Intuitively, if a condition that doesn't depend on 'x' implies a statement about 'x', then it implies that the statement holds for all 'x'.
 2. Declare natural variable(s) with 'cv x y'.
 3. Define formula/relation macro with 'def_r yy y = y'.
 4. Prove using axiom with 'ua yy E1'.
@@ -33,7 +33,6 @@ Environment 0 (root)
 6. Prove using inference rule with 'ir p1 PC2 yy'.
 7. Define formula/relation macro with 'def_r goal x = x ⇒ ∀ y ( y = y )'.
 8. Prove using inference rule with 'ir goal QR1 p1'.
-
 ## Walkthrough
 ```itp
 cv x y

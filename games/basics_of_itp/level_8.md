@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 8: Equality is Transitive To prove that equality is transitive ('(x=y ∧ y=z) ⇒ x=z'), you again need an essential lemma from the 'E3' axiom. The 'E3' axiom applied to equality gives '(x₁=y₁ ∧ x₂=y₂) ⇒ (x₁=x₂ ⇒ y₁=y₂)'. Can you figure out what to substitute for 'x₁', 'y₁', 'x₂', and 'y₂'? *Hint:* substitute 'x₁' with 'x', 'y₁' with 'x', 'x₂' with 'y', and 'y₂' with 'z' to get '(x=x ∧ y=z) ⇒ (x=y ⇒ x=z)'!
+1. To prove that equality is transitive ('(x=y ∧ y=z) ⇒ x=z'), you again need an essential lemma from the 'E3' axiom. The 'E3' axiom applied to equality gives '(x₁=y₁ ∧ x₂=y₂) ⇒ (x₁=x₂ ⇒ y₁=y₂)'. Can you figure out what to substitute for 'x₁', 'y₁', 'x₂', and 'y₂'? *Hint:* substitute 'x₁' with 'x', 'y₁' with 'x', 'x₂' with 'y', and 'y₂' with 'z' to get '(x=x ∧ y=z) ⇒ (x=y ⇒ x=z)'!
 2. Congratulations, you have proved that '=' is an equivalence relation!
 3. Declare natural variable(s) with 'cv x y z'.
 4. Define formula/relation macro with 'def_r xx x = x'.
@@ -34,7 +34,6 @@ Environment 0 (root)
 7. Prove using axiom with 'ua e3 E3'.
 8. Define formula/relation macro with 'def_r goal ( x = y ∧ y = z ) ⇒ x = z'.
 9. Prove using inference rule with 'ir goal PC2 xx e3'.
-
 ## Walkthrough
 ```itp
 cv x y z

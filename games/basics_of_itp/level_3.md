@@ -29,13 +29,12 @@ Environment 0 (root)
 - none
 
 ## Hints
-1. Level 3: Variable Substitution in Function The 'E2' axiom is used to prove any formula of the format '(x₁ = y₁ ∧ x₂ = y₂ ... xₙ = yₙ) ⇒ f(x₁, x₂, ... xₙ) = f(y₁, y₂, ... yₙ)' where 'x₁', 'y₁', ... 'xₙ', 'yₙ' are variables and 'f' is a function of arity 'n' (i.e. taking 'n' terms as input).
+1. The 'E2' axiom is used to prove any formula of the format '(x₁ = y₁ ∧ x₂ = y₂ ... xₙ = yₙ) ⇒ f(x₁, x₂, ... xₙ) = f(y₁, y₂, ... yₙ)' where 'x₁', 'y₁', ... 'xₙ', 'yₙ' are variables and 'f' is a function of arity 'n' (i.e. taking 'n' terms as input).
 2. Typing Symbols & Logic: The '∧' (AND) and '⇒' (IMPLIES) symbols are called binary connectives because they act over two formulas to create a larger formula. - AND ('∧') means both formulas must be true. - IMPLIES ('⇒') means if the first formula is true, the second must also be true. *How to type them:* Since these are Unicode characters, the easiest way is to use the keyboard shortcut which in Mac is to type the hex code (e.g., 2227 for '∧', 21D2 for '⇒') while holding the Option button. There are similar methods in Windows (using Alt + hex code) and Android (long press). Alternatively, you can always just copy and paste them from here.
 3. Next, create the goal formula. You can copy the symbols from here: 'def_r goal x=y ⇒ S x = S y'.
 4. Declare natural variable(s) with 'cv x y'.
 5. Define formula/relation macro with 'def_r goal x = y ⇒ S x = S y'.
 6. Prove using axiom with 'ua goal E2'.
-
 ## Walkthrough
 ```itp
 cv x y

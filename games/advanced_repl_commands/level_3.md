@@ -30,7 +30,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 3: The fold Command (0-argument rule) We previously learned the 'fold' command, which unrolls definitions like '∃' or '∈'. We supplied the '<target>' formula and the '<out>' formula name.
+1. We previously learned the 'fold' command, which unrolls definitions like '∃' or '∈'. We supplied the '<target>' formula and the '<out>' formula name.
 2. But what if you omit those? This introduces our 0-argument rule (or omitting optional arguments). If you omit '<target>' and '<out>', the command acts directly on the *current goal*.
 3. System Invariants
 4. An invariant maintained by our system for consistency: an object created in an ancestor environment can't be modified or deleted in the current environment.
@@ -45,7 +45,6 @@ Environment 0 (root)
 13. Define formula/relation macro with 'def_r xx x = x'.
 14. Prove using axiom with 'ua xx E1'.
 15. Prove the active mission target with 'apply PC2 xx'.
-
 ## Walkthrough
 ```itp
 cv x y

@@ -25,12 +25,11 @@ Environment 0 (root)
 - none
 
 ## Hints
-1. Level 1: One is Successor of Zero Although this program was developed to deal with ZFC, but natural numbers were the 1st thing we studied. We will revisit what we have been studying since 3 years of age. This game was largely inspired from [Lean's natural number game](https://adam.math.hhu.de/#/g/hhu-adam/NNG4). So I also advice you to check that out then compare your experiences here and there then submit suggestion.
+1. Although this program was developed to deal with ZFC, but natural numbers were the 1st thing we studied. We will revisit what we have been studying since 3 years of age. This game was largely inspired from [Lean's natural number game](https://adam.math.hhu.de/#/g/hhu-adam/NNG4). So I also advice you to check that out then compare your experiences here and there then submit suggestion.
 2. It is highly advised that you complete 'basics of ITP' and 'advanced REPL commands' game before this. If you felt that advanced REPL commands look unnecessarily complicated, you will understand here how useful they are.
 3. Declare natural variable(s) with 'cv x'.
 4. Define formula/relation macro with 'def_r goal ¬ ( S x = 0 )'.
 5. Prove using axiom with 'ua goal PA1'.
-
 ## Walkthrough
 ```itp
 cv x

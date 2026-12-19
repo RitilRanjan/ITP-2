@@ -27,7 +27,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 11: The iff Command The 'iff' command is the counterpart to 'and' for equivalences. It is used to split a Bi-implication into two implications.
+1. The 'iff' command is the counterpart to 'and' for equivalences. It is used to split a Bi-implication into two implications.
 2. If your goal is an equivalence 'A ⇔ B', applying 'iff' (with no target) will split your goal into two separate sub-missions: one to prove 'A ⇒ B', and once that is proven, another to prove 'B ⇒ A'.
 3. Use 'auto' to prove 'p ⇒ p'. The REPL will then automatically switch your goal to the other implication 'p ⇒ p'.
 4. Use 'auto' to prove it again. Once both are proven, the 'iff' command finishes and your 'p ⇔ p' goal is proven!
@@ -36,7 +36,6 @@ Environment 0 (root)
 7. Split biconditional target into two implications with 'iff fwd bwd'.
 8. Prove the active mission target with 'apply PC2'.
 9. Prove the active mission target with 'apply PC2'.
-
 ## Walkthrough
 ```itp
 def_r goal p ⇔ p

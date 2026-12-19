@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 2: The Mission Command René Descartes said that in order to solve a complex problem, break it down into smaller sub-problems such that each sub-problem can be easily solved. Following the same analogy, if a mathematician wants to prove some complicated theorem, he finds what will be the important *lemmas* to prove, then restricts all his attention to proving the lemma so that he can better focus on a narrow goal because of limited memory (just like the limited context window of an LLM). 'mission' allows you to create *sub-missions* where you will have to prove a *goal statement* (lemma). Each mission has its own *environment objects* (variables, functions, relations, terms, formulae, theorems).
+1. René Descartes said that in order to solve a complex problem, break it down into smaller sub-problems such that each sub-problem can be easily solved. Following the same analogy, if a mathematician wants to prove some complicated theorem, he finds what will be the important *lemmas* to prove, then restricts all his attention to proving the lemma so that he can better focus on a narrow goal because of limited memory (just like the limited context window of an LLM). 'mission' allows you to create *sub-missions* where you will have to prove a *goal statement* (lemma). Each mission has its own *environment objects* (variables, functions, relations, terms, formulae, theorems).
 2. Now start a mission for it: 'mission goal'. Notice you are now in 'ITP 1>'! You have been given 'x=y' and 'y=z' as premises. Your new goal is just 'x=z'.
 3. Prove 'x=z' by creating 'def_r f1 (x=x ∧ y=z) ⇒ (x=y ⇒ x=z)' and applying 'E3'. Then prove 'x=x' via 'E1' and finally use 'PC1' on 'f1' to prove the sub-goal 'x=z'.
 4. Once proven, the mission automatically closes! Note: You can nest missions indefinitely, creating grand-child environments.
@@ -38,7 +38,6 @@ Environment 0 (root)
 11. Define formula/relation macro with 'def_r e3 ( x = x ∧ y = z ) ⇒ ( x = y ⇒ x = z )'.
 12. Prove using axiom with 'ua e3 E3'.
 13. Prove the active mission target with 'apply PC2 h_conj xx e3'.
-
 ## Walkthrough
 ```itp
 cv x y z

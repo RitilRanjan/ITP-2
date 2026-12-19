@@ -28,7 +28,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 17: fold command The 'fold' command is an extremely powerful tool that allows us to expand or fold the definitions of logical operators. Most notably, the universal quantifier '∀' and existential quantifier '∃' can be transformed into each other! - '∀x P(x)' is logically equivalent to '¬∃x ¬P(x)' (Everything is P means there does not exist anything that is not P). - '∃x P(x)' is logically equivalent to '¬∀x ¬P(x)' (There exists something that is P means not everything is not P). The 'fold' command allows you to unfold a '∀' into a '¬∃¬' or vice-versa!
+1. The 'fold' command is an extremely powerful tool that allows us to expand or fold the definitions of logical operators. Most notably, the universal quantifier '∀' and existential quantifier '∃' can be transformed into each other! - '∀x P(x)' is logically equivalent to '¬∃x ¬P(x)' (Everything is P means there does not exist anything that is not P). - '∃x P(x)' is logically equivalent to '¬∀x ¬P(x)' (There exists something that is P means not everything is not P). The 'fold' command allows you to unfold a '∀' into a '¬∃¬' or vice-versa!
 2. The syntax of the 'fold' command is: 'fold <symbol> [<occurrences>] <target> [<out>] [<equiv>]' - '<symbol>': the symbol you want to unfold (e.g. '∀' or '∃'). - '[<occurrences>]' (optional): the index of the occurrence you want to unfold. e.g. '1', '2', or '1,2'. If omitted, it folds all occurrences. - '<target>': the name of the formula you want to apply the fold to. - '[<out>]' (optional): the name of the new formula to store the result in. If omitted, it modifies the '<target>' in place. - '[<equiv>]' (optional): if provided, it registers a new logically proven theorem named '<equiv>' which states '<target> ⇔ <out>'!
 3. Here are some examples to show how flexible it is: - 'fold ∀ f1' : Modifies 'f1' in place, replacing all '∀' with '¬∃¬'. - 'fold ∃ 2 f1 f2' : Creates 'f2' by replacing the 2nd occurrence of '∃' in 'f1' with '¬∀¬'. - 'fold ∀ 1 f1 f2 thm1' : Creates 'f2' by replacing the 1st occurrence of '∀' in 'f1', AND creates a proven theorem named 'thm1' which proves 'f1 ⇔ f2'. *Alternatively, you can just click on any '∀' or '∃' symbol in a formula on the screen, and click 'Fold' in the pop-up menu!*
 4. Declare natural variable(s) with 'cv x'.
@@ -36,7 +36,6 @@ Environment 0 (root)
 6. Define formula/relation macro with 'def_r base x ≠ x ⇔ x ≠ x'.
 7. Prove using inference rule with 'ir base PC2'.
 8. Expand/fold definition with 'fold neq 2 base goal'.
-
 ## Walkthrough
 ```itp
 cv x

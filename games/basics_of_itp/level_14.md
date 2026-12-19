@@ -30,7 +30,7 @@ Environment 0 (root)
 - PC, PC1, PC2, QR1
 
 ## Hints
-1. Level 14: Negation Symbol The negation symbol '¬' is a unary logical connective that reverses the truth value of a formula. If 'A' is true, '¬A' is false. To type it: - Mac: Type the hex code '00AC' while holding the Option button, or try Option + L depending on keyboard layout. - Windows: Use Alt + '0172'. - Or, simply copy and paste it from here: '¬'.
+1. The negation symbol '¬' is a unary logical connective that reverses the truth value of a formula. If 'A' is true, '¬A' is false. To type it: - Mac: Type the hex code '00AC' while holding the Option button, or try Option + L depending on keyboard layout. - Windows: Use Alt + '0172'. - Or, simply copy and paste it from here: '¬'.
 2. The goal formula appears to have been easily proved using PC inference rule if '∀' was not there. So the question is how to introduce '∀' symbol in some proved formula?
 3. I hope you remember the precedence order of operands which was mentioned to you before. Quantifier symbols have the lowest precedence among all operators! That means their scope extends as far right as possible until bounded by parentheses. That's why '∀x ¬x∈x ∨ x∈x' is parsed with the quantifier covering the entire '∨' statement.
 4. Declare natural variable(s) with 'cv x y'.
@@ -42,7 +42,6 @@ Environment 0 (root)
 10. Prove using inference rule with 'ir f3 QR1 f2'.
 11. Define formula/relation macro with 'def_r goal ∀ x ( ¬ ( x ∈ x ) ∨ x ∈ x )'.
 12. Prove using inference rule with 'ir goal PC2 yy f3'.
-
 ## Walkthrough
 ```itp
 cv x y

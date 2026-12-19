@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 10: Existential Generalisation Existential generalisation ('Q2' axiom) states that if a property is true for a specific term 't', then there exists at least one element for which the property is true: 'P(t) ⇒ ∃x P(x)'. Typing Symbols: To type the '∃' (exists) symbol: - Mac: Type the hex code '2203' while holding the Option button. - Windows: Use Alt + hex code, or Android long press. - Or, simply copy and paste it from here: '∃'.
+1. Existential generalisation ('Q2' axiom) states that if a property is true for a specific term 't', then there exists at least one element for which the property is true: 'P(t) ⇒ ∃x P(x)'. Typing Symbols: To type the '∃' (exists) symbol: - Mac: Type the hex code '2203' while holding the Option button. - Windows: Use Alt + hex code, or Android long press. - Or, simply copy and paste it from here: '∃'.
 2. Substitutability Criteria: We say that a term 't' is *substitutable* for a free variable 'x' in formula 'φ' iff no free variable in 't' becomes accidentally a bounded variable in 'φ' after substitution. If it does, it's called *variable capture* and it completely alters the meaning of the formula! The 'Q1' and 'Q2' axioms automatically check this and will only hold if this substitutability criteria is perfectly satisfied.
 3. Declare natural variable(s) with 'cv x'.
 4. Define formula/relation macro with 'def_r xx x = x'.
@@ -34,7 +34,6 @@ Environment 0 (root)
 7. Prove using axiom with 'ua q2 Q2'.
 8. Define formula/relation macro with 'def_r goal ∃ x ( x = x )'.
 9. Prove using inference rule with 'ir goal PC2 xx q2'.
-
 ## Walkthrough
 ```itp
 cv x

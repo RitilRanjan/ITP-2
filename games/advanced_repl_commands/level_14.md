@@ -25,13 +25,12 @@ Environment 0 (root)
 - QR1, QR2, PC, PC1, PC2
 
 ## Hints
-1. Level 13: The auto Command You've already used 'auto' a few times, but how does it actually work? 'auto' is the Magic Button of the theorem prover.
+1. You've already used 'auto' a few times, but how does it actually work? 'auto' is the Magic Button of the theorem prover.
 2. It breaks the goal down into its atomic components and evaluates if any combination of axioms and currently proven premises logically entails the goal.
 3. In *Basics of ITP*, proving this required manually instantiating 'E3', proving 'x=x' with 'E1', and combining them with 'PC1'.
 4. Declare natural variable(s) with 'cv x y z'.
 5. Define formula/relation macro with 'def_r goal ( y = y ) ∧ ( ( ∃ x ( y = y ) ) ⇒ ∀ z ( y = y ) )'.
 6. Run automated prover with 'auto goal'.
-
 ## Walkthrough
 ```itp
 cv x y z

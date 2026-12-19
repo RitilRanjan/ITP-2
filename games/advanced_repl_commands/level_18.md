@@ -29,7 +29,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 17: Equational Rewriting Equational Rewriting allows you to replace equals with equals directly inside complex formulas. This is extremely powerful and mimics how you solve algebra equations in real life by substituting values. - 'simp_l_eq': Replaces the Left-Hand Side (LHS) of an equality with its Right-Hand Side (RHS). - 'simp_r_eq': Replaces the RHS of an equality with its LHS. - 'simp_l_bi' & 'simp_r_bi': Same thing, but for bi-implications ('⇔') instead of equalities ('=').
+1. Equational Rewriting allows you to replace equals with equals directly inside complex formulas. This is extremely powerful and mimics how you solve algebra equations in real life by substituting values. - 'simp_l_eq': Replaces the Left-Hand Side (LHS) of an equality with its Right-Hand Side (RHS). - 'simp_r_eq': Replaces the RHS of an equality with its LHS. - 'simp_l_bi' & 'simp_r_bi': Same thing, but for bi-implications ('⇔') instead of equalities ('=').
 2. Syntax 'simp_l_eq <thm> [occ] [<target>] [<out>] [<equiv>]' - '<thm>': The proven equality theorem (e.g., 'x=y') you want to use. - '[occ]': (Optional) The specific occurrence number you want to replace. If omitted, defaults to all occurrences. - '<target>': (Optional) The target formula where substitution happens. If omitted, targets the goal. - '<out>': (Optional) The name of the resulting formula. - '<equiv>': (Optional) Sometimes there are naming conflicts for bound variables during rewriting, which can be explicitly resolved. Usually safely ignored.
 3. You now have premise 'f1: x=y' and goal 'S x = S x ⇒ S x = S y'. Let's rewrite the FIRST occurrence of 'x' in the goal with 'y'.
 4. Your goal changes to 'S y = S x ⇒ S x = S y'.
@@ -42,7 +42,6 @@ Environment 0 (root)
 11. Prove using inference rule with 'ir taut PC2'.
 12. Rewrite using equality/biconditional with 'simp_l h_xy 4 taut solved'.
 13. Prove the active mission target with 'apply PC2 solved'.
-
 ## Walkthrough
 ```itp
 cv x y

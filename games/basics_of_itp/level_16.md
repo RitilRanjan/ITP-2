@@ -37,7 +37,7 @@ Environment 0 (root)
 - PC, PC1, PC2, QR1, QR2
 
 ## Hints
-1. Level 16: Quantifier placement matters Statement 1: Every organism lives on some planet. Statement 2: Every organism lives on the same planet. There is some difference in the 2 statements which will be evident if you try to convert them into 1st order logic. Try it yourself once.
+1. Statement 1: Every organism lives on some planet. Statement 2: Every organism lives on the same planet. There is some difference in the 2 statements which will be evident if you try to convert them into 1st order logic. Try it yourself once.
 2. Let 'x' denote some organism and 'y' denote some planet. Then the 1st statement is '∀x ∃y x∈y' and the 2nd statement is '∃y ∀x x∈y'. This shows that the placement of quantifiers completely changes the meaning of the sentence. From your common sense you know that the 2nd statement implies the 1st statement but not the other way around (Imagine half the organisms live on Earth and half on Mars!) Now we will prove this rigorously. The 2nd statement '∃y ∀x x∈y' is already given as a proven theorem (called 'theorem_1'). Your goal is to prove the 1st statement '∀x ∃y x∈y'.
 3. Define formula/relation macro with 'def_r f1 ( ∀ x ( x ∈ y ) ) ⇒ ( x ∈ y )'.
 4. Prove using axiom with 'ua f1 Q1'.
@@ -51,7 +51,6 @@ Environment 0 (root)
 12. Prove using inference rule with 'ir f5 QR2 f4'.
 13. Define formula/relation macro with 'def_r goal ∀ x ∃ y ( x ∈ y )'.
 14. Prove using inference rule with 'ir goal PC2 theorem_1 f5'.
-
 ## Walkthrough
 ```itp
 def_r f1 ( ∀ x ( x ∈ y ) ) ⇒ ( x ∈ y )

@@ -29,13 +29,12 @@ Environment 0 (root)
 - none
 
 ## Hints
-1. Level 2: Equality is Reflexive 2 'E1' is not only used to prove equality of variables but equality of any term in general. A term is basically any variable, constant or function of other terms.
+1. 'E1' is not only used to prove equality of variables but equality of any term in general. A term is basically any variable, constant or function of other terms.
 2. You have been provided with a unary function 'S'. Unary means having arity 1 i.e. it is a function acting upon a single term.
 3. In this level, the function 'S' is acting upon the variable 'x', which is also a term. We don't know what 'S' *means* here, but you can assume anything of your choice, for example, the successor function.
 4. Declare natural variable(s) with 'cv x'.
 5. Define formula/relation macro with 'def_r goal S x = S x'.
 6. Prove using axiom with 'ua goal E1'.
-
 ## Walkthrough
 ```itp
 cv x

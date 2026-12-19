@@ -27,7 +27,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 4: Proof by Contradiction ('contra') The 'contra' command allows you to prove things by contradiction. To prove a goal, you assume the negation of the goal. If you can derive a contradiction (like 'p' and '¬p', or the fallacy symbol '⊥'), then your original goal must be true!
+1. The 'contra' command allows you to prove things by contradiction. To prove a goal, you assume the negation of the goal. If you can derive a contradiction (like 'p' and '¬p', or the fallacy symbol '⊥'), then your original goal must be true!
 2. Real-life Example: To prove you have keys in your pocket, assume you *don't* have them. But you just opened the door, which is impossible without keys. This contradiction means your assumption was false!
 3. Syntax and Symbols Syntax: 'contra [<target>] f1 f2' where 'f1' and 'f2' are the two contradictory formulas you derived. The Tautology symbol ('⊤') represents absolute truth. (Type using hex code '22A4' on Mac + Option, or copy-paste: ⊤). The Fallacy symbol ('⊥') represents an absolute falsehood/contradiction. (Type using hex code '22A5', or copy-paste: ⊥).
 4. *NOTE*: Usually the goal formula in the current environment was created in some ancestor environment. But using the 'contra' command, the new goal formula (which is '⊥') is created in the current environment only! In future, we will see more such commands.
@@ -37,7 +37,6 @@ Environment 0 (root)
 8. Assume antecedent and set consequent as target with 'imply hyp_imp target_p'.
 9. Start proof by contradiction with 'contra target_p hyp_np bot_g'.
 10. Prove the active mission target with 'apply PC2 hyp_imp hyp_np'.
-
 ## Walkthrough
 ```itp
 def_r goal ( ¬ p ⇒ p ) ⇒ p

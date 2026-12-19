@@ -32,13 +32,12 @@ Environment 0 (root)
 - none
 
 ## Hints
-1. Level 1: Creating Terms ('def_f') Welcome to advanced REPL commands! These advanced commands are supplementary to the older commands—they don't add new logical capability, but they provide massive ease of use when proving theorems. In baking, a "term" is like raw dough, and a "formula" is the baked cake. In logic, terms are the building blocks you construct before assembling them into formulas. The 'def_f' command allows you to create a standalone term in the environment.
+1. Welcome to advanced REPL commands! These advanced commands are supplementary to the older commands—they don't add new logical capability, but they provide massive ease of use when proving theorems. In baking, a "term" is like raw dough, and a "formula" is the baked cake. In logic, terms are the building blocks you construct before assembling them into formulas. The 'def_f' command allows you to create a standalone term in the environment.
 2. Now let's prove a formula using this term. Create the goal: 'def_r goal S x = S x'.
 3. Declare natural variable(s) with 'cv x'.
 4. Define term/function macro with 'def_f t1 S x'.
 5. Define formula/relation macro with 'def_r goal S x = S x'.
 6. Prove using axiom with 'ua goal E1'.
-
 ## Walkthrough
 ```itp
 cv x

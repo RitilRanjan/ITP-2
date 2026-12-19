@@ -27,7 +27,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 6: Negation Adjustments ('neg-' and 'neg+') Sometimes you have a formula 'p' but you need '¬¬p' to apply a rule, or vice-versa. The 'neg+' command adds two negation symbols, and 'neg-' removes two consecutive negation symbols.
+1. Sometimes you have a formula 'p' but you need '¬¬p' to apply a rule, or vice-versa. The 'neg+' command adds two negation symbols, and 'neg-' removes two consecutive negation symbols.
 2. The 1-Argument Rule Many commands like 'neg+', 'fold', 'intro' can take both a '<target>' (the formula to act on) and an '<out>' (the name for the new formula). If you provide ONLY ONE argument, how does the REPL know which it is?
 3. The Rule: If only 1 argument is provided, the system defaults to assuming it's the '<out>' argument while operating on the *default goal formula*. Or, if the argument type specifically matches what's expected for '<target>' (like passing an existing formula name), it uses it as the '<target>' and omits '<out>' (doing an in-place modification!).
 4. This rule resolves ambiguity and allows you to work very quickly on the active goal without specifying it explicitly every time.
@@ -37,7 +37,6 @@ Environment 0 (root)
 8. Assume antecedent and set consequent as target with 'imply hp target_nnp'.
 9. Apply double negation rule with 'neg+ hp nnp'.
 10. Prove the active mission target with 'apply PC2 nnp'.
-
 ## Walkthrough
 ```itp
 def_r goal p ⇒ ¬ ¬ p

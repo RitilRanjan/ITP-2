@@ -28,7 +28,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 9: Left and Right Commands The 'left' and 'right' commands are used to extract information from Conjunctions ('∧') or to narrow down Disjunctions ('∨').
+1. The 'left' and 'right' commands are used to extract information from Conjunctions ('∧') or to narrow down Disjunctions ('∨').
 2. If you apply 'left' to a proven premise 'A ∧ B', it extracts 'A' as a new proven formula. If you apply 'right', it extracts 'B'.
 3. Since your goal is 'p' and you now have 'p' as a premise, the goal is automatically achieved! Use 'auto' or 'apply goal PC1 p' to finish.
 4. Define formula/relation macro with 'def_r goal ( p ∧ q ) ⇒ ( p ∨ q )'.
@@ -37,7 +37,6 @@ Environment 0 (root)
 7. Decompose connective with 'and h_pq hp hq'.
 8. Prove left disjunct with 'left sub_p'.
 9. Prove the active mission target with 'apply PC2 hp'.
-
 ## Walkthrough
 ```itp
 def_r goal ( p ∧ q ) ⇒ ( p ∨ q )

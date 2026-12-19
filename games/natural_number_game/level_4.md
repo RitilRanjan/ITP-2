@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2, QR1
 
 ## Hints
-1. Level 4: One Plus One is Two Welcome to Level 4! Here we will prove that '1 + 1 = 2'.
+1. Welcome to Level 4! Here we will prove that '1 + 1 = 2'.
 2. To do this, we will introduce the two fundamental axioms of addition: - 'add_base': 'x + 0 = x' (Adding zero leaves a number unchanged). - 'add_induction': 'x + S y = S(x + y)' (Adding a successor is the successor of the sum).
 3. Both of these axioms can be instantiated with any exact terms by writing the structural formula and using the 'apply' command.
 4. Declare natural variable(s) with 'cv x y'.
@@ -51,7 +51,6 @@ Environment 0 (root)
 24. Prove using axiom with 'ua ind PA_ind'.
 25. Define formula/relation macro with 'def_r goal ∀ x ( x = 0 ∨ ∃ y ( x = S y ) )'.
 26. Prove using inference rule with 'ir goal PC2 base all_step ind'.
-
 ## Walkthrough
 ```itp
 cv x y

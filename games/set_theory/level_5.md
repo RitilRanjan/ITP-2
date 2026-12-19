@@ -38,7 +38,7 @@ Environment 0 (root)
 - QR1, QR2, PC, PC1, PC2
 
 ## Hints
-1. Level 5: The axiom of specification or axiom of restricted comprehension states that given a set A and a formula Ψ(x), you can construct a set B which contains exactly those elements x of A which satisfy the formula Ψ(x).
+1. The axiom of specification or axiom of restricted comprehension states that given a set A and a formula Ψ(x), you can construct a set B which contains exactly those elements x of A which satisfy the formula Ψ(x).
 2. So basically it can be used to prove formulas of the form '∃B ∀x x∈B ⇔ (x∈A ∧ Ψ(x))'. I hope you are able to comprehend this formal statement.
 3. We will define a long term to define the Set Builder Form which of the type {<variable> ∈ <term> | <formula>}
 4. Declare natural variable(s) with 'cv B'.
@@ -52,7 +52,6 @@ Environment 0 (root)
 12. Strip quantifier / introduce witness with 'intro u g_u'.
 13. Strip quantifier / introduce witness with 'intro prop_cap u u_cap'.
 14. Prove the active mission target with 'apply PC2 u_cap'.
-
 ## Walkthrough
 ```itp
 cv B

@@ -30,7 +30,7 @@ Environment 0 (root)
 - PC, PC1, PC2, QR1
 
 ## Hints
-1. Level 15: Syllogism Suppose all human beings are animals and all animals are living organisms. Can we say that all human beings are living organisms? If you have studied syllogism, you would know that the answer is true. Now we will prove it rigorously. The goal formula is '((∀x x∈H ⇒ x∈A) ∧ (∀x x∈A ⇒ x∈L)) ⇒ (∀x x∈H ⇒ x∈L)'.
+1. Suppose all human beings are animals and all animals are living organisms. Can we say that all human beings are living organisms? If you have studied syllogism, you would know that the answer is true. Now we will prove it rigorously. The goal formula is '((∀x x∈H ⇒ x∈A) ∧ (∀x x∈A ⇒ x∈L)) ⇒ (∀x x∈H ⇒ x∈L)'.
 2. Declare natural variable(s) with 'cv x H A L'.
 3. Define formula/relation macro with 'def_r q1h ( ∀ x ( x ∈ H ⇒ x ∈ A ) ) ⇒ ( x ∈ H ⇒ x ∈ A )'.
 4. Prove using axiom with 'ua q1h Q1'.
@@ -40,7 +40,6 @@ Environment 0 (root)
 8. Prove using inference rule with 'ir body PC2 q1h q1a'.
 9. Define formula/relation macro with 'def_r goal ( ( ∀ x ( x ∈ H ⇒ x ∈ A ) ) ∧ ( ∀ x ( x ∈ A ⇒ x ∈ L ) ) ) ⇒ ∀ x ( x ∈ H ⇒ x ∈ L )'.
 10. Prove using inference rule with 'ir goal QR1 body'.
-
 ## Walkthrough
 ```itp
 cv x H A L

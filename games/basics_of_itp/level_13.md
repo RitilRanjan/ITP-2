@@ -30,7 +30,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 13: Human beings and living organisms Suppose that all human beings are living organisms. Can we say that there is some human being which is a living organism? From common sense, you know the answer should be true, but we will prove it rigorously now. Suppose 'H' denotes the set of all human beings and 'L' denotes the set of all living organisms. Now if you translate the goal formula from english to 1st order logic, it becomes '(∀y y∈H ⇒ y∈L) ⇒ (∃x x∈H ⇒ x∈L)'. I hope you can understand the translation. Now prove it.
+1. Suppose that all human beings are living organisms. Can we say that there is some human being which is a living organism? From common sense, you know the answer should be true, but we will prove it rigorously now. Suppose 'H' denotes the set of all human beings and 'L' denotes the set of all living organisms. Now if you translate the goal formula from english to 1st order logic, it becomes '(∀y y∈H ⇒ y∈L) ⇒ (∃x x∈H ⇒ x∈L)'. I hope you can understand the translation. Now prove it.
 2. Declare natural variable(s) with 'cv x y H L'.
 3. Define formula/relation macro with 'def_r f1 ( ∀ y ( y ∈ H ⇒ y ∈ L ) ) ⇒ ( x ∈ H ⇒ x ∈ L )'.
 4. Prove using axiom with 'ua f1 Q1'.
@@ -38,7 +38,6 @@ Environment 0 (root)
 6. Prove using axiom with 'ua f2 Q2'.
 7. Define formula/relation macro with 'def_r goal ( ∀ y ( y ∈ H ⇒ y ∈ L ) ) ⇒ ∃ x ( x ∈ H ⇒ x ∈ L )'.
 8. Prove using inference rule with 'ir goal PC2 f1 f2'.
-
 ## Walkthrough
 ```itp
 cv x y H L

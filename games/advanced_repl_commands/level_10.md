@@ -28,7 +28,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 10: The and Command The 'and' command is the counterpart to 'left'/'right'. It is used for Conjunction Introduction.
+1. The 'and' command is the counterpart to 'left'/'right'. It is used for Conjunction Introduction.
 2. If your goal is a conjunction 'A ∧ B', applying 'and' (with no target) will split your goal into two separate sub-missions: one to prove 'A', and once that is proven, another to prove 'B'.
 3. Use 'apply goal PC1 p' to prove 'p'. The REPL will then automatically switch your goal to 'q'.
 4. Use 'apply goal PC1 q' to prove 'q'. Once both are proven, the 'and' command finishes and your 'p ∧ q' goal is proven! Use 'auto' or 'apply' to close out the remaining missions.
@@ -40,7 +40,6 @@ Environment 0 (root)
 10. Split conjunction target with 'split g_p g_q'.
 11. Prove the active mission target with 'apply PC2 hq'.
 12. Prove the active mission target with 'apply PC2 hp'.
-
 ## Walkthrough
 ```itp
 def_r goal p ⇒ ( q ⇒ ( p ∧ q ) )

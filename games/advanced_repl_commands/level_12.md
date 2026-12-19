@@ -29,7 +29,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 11: The imply Command The 'imply' command is designed for Implication handling. It natively implements the Deduction Metatheorem in formal logic, which states that if you can prove 'B' by assuming 'A', then you have proven 'A ⇒ B'.
+1. The 'imply' command is designed for Implication handling. It natively implements the Deduction Metatheorem in formal logic, which states that if you can prove 'B' by assuming 'A', then you have proven 'A ⇒ B'.
 2. If your goal is 'A ⇒ B', typing 'imply' (or 'imply goal') will automatically start a mission where 'A' is given as a premise and 'B' is the new goal! This is essentially what 'mission goal' does behind the scenes.
 3. If you have a proven premise 'A ⇒ B' and you also have 'A' as a proven premise, typing 'imply f1 f2' (where 'f1' is 'A ⇒ B' and 'f2' is 'A') will deduce 'B'. This is Modus Ponens!
 4. Define formula/relation macro with 'def_r goal ( p ⇒ ( q ⇒ r ) ) ⇒ ( ( p ∧ q ) ⇒ r )'.
@@ -39,7 +39,6 @@ Environment 0 (root)
 8. Assume antecedent and set consequent as target with 'imply h2 g_r'.
 9. Decompose connective with 'and h2 hp hq'.
 10. Prove the active mission target with 'apply PC2 h1 hp hq'.
-
 ## Walkthrough
 ```itp
 def_r goal ( p ⇒ ( q ⇒ r ) ) ⇒ ( ( p ∧ q ) ⇒ r )

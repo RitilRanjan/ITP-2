@@ -25,12 +25,11 @@ Environment 0 (root)
 - none
 
 ## Hints
-1. Level 1: Equality is Reflexive Welcome to your very first Interactive Theorem Prover level! In logic, the most basic truth is that everything is equal to itself. Our goal today is to prove exactly that: 'x = x'.
+1. Welcome to your very first Interactive Theorem Prover level! In logic, the most basic truth is that everything is equal to itself. Our goal today is to prove exactly that: 'x = x'.
 2. Your Available Tools: - 'cv' (Create Variable): Use this to create a variable object. - 'def_r' (Create Formula): Use this to construct a formula from variables. - 'apply': Apply a known axiom or rule to prove a formula.
 3. Declare natural variable(s) with 'cv x'.
 4. Define formula/relation macro with 'def_r goal x = x'.
 5. Prove using axiom with 'ua goal E1'.
-
 ## Walkthrough
 ```itp
 cv x

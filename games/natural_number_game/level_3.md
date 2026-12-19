@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2, QR1
 
 ## Hints
-1. Level 3: Zero is Not One Welcome to Level 3! Here we will prove that '0 ≠ 1'. We will use the '0_pred' axiom, which states that '¬∃x S x = 0' (zero is not the successor of any number).
+1. Welcome to Level 3! Here we will prove that '0 ≠ 1'. We will use the '0_pred' axiom, which states that '¬∃x S x = 0' (zero is not the successor of any number).
 2. First, we will define the binary relation '≠' and the function '1'.
 3. Declare natural variable(s) with 'cv x'.
 4. Define formula/relation macro with 'def_r b 0 = 0'.
@@ -44,7 +44,6 @@ Environment 0 (root)
 17. Prove using axiom with 'ua ind PA_ind'.
 18. Define formula/relation macro with 'def_r goal ∀ x ( x = x )'.
 19. Prove using inference rule with 'ir goal PC2 b all_step ind'.
-
 ## Walkthrough
 ```itp
 cv x

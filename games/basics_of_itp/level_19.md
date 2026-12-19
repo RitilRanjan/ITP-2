@@ -29,7 +29,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 19: User defined functions In mathematics, defining your own functions is essential for building complex structures. The prover allows you to define your own functions using the 'def_f' command! The environment currently has a pre-defined unary function 'S' (the successor function, which you can mathematically think of as '+ 1'). We are going to define a new function 'add_2' that adds 2 to a number.
+1. In mathematics, defining your own functions is essential for building complex structures. The prover allows you to define your own functions using the 'def_f' command! The environment currently has a pre-defined unary function 'S' (the successor function, which you can mathematically think of as '+ 1'). We are going to define a new function 'add_2' that adds 2 to a number.
 2. The syntax to define a new function is: 'def_f <name> "<pattern>" <definition>' For example, to define a completely new binary function 'f(x, y) = S x', you would type: 'def_f f "f ?t1 ?t2" S ?t1'. To define our required unary function 'add_2(x) = S(S(x))', simply type: 'def_f add_2 "add_2 ?t1" S S ?t1'.
 3. Now that you have defined 'add_2', you can use the 'simp_l' command to logically unfold its definition in any formula, exactly like how we unfolded quantifiers! The syntax is exactly the same: 'simp_l add_2 [<occurrences>] <target> [<out>] [<equiv>]'. Let's prove a simple identity demonstrating this unfolding: 'add_2 x = S S x ⇔ S S x = S S x'.
 4. Declare natural variable(s) with 'cv x'.
@@ -37,7 +37,6 @@ Environment 0 (root)
 6. Define formula/relation macro with 'def_r base add_2 x = S S x ⇔ add_2 x = S S x'.
 7. Prove using inference rule with 'ir base PC2'.
 8. Expand/fold definition with 'fold add_2 2 base goal'.
-
 ## Walkthrough
 ```itp
 cv x

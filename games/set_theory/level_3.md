@@ -37,20 +37,18 @@ Environment 0 (root)
 - QR1, QR2, PC, PC1, PC2
 
 ## Hints
-1. Level 3: Subset relation is transitive.
-2. We want to prove that if A ⊆ B and B ⊆ C, then A ⊆ C.
-3. The goal formula has already been provided to you in the environment.
-4. Open a sub-proof mission with 'mission goal'.
-5. Assume antecedent and set consequent as target with 'imply h_conj g_ac'.
-6. Decompose connective with 'and h_conj h_ab h_bc'.
-7. Expand/fold definition with 'fold subset 1 h_ab ab_exp'.
-8. Expand/fold definition with 'fold subset 1 h_bc bc_exp'.
-9. Expand/fold definition with 'fold subset'.
-10. Strip quantifier / introduce witness with 'intro u g_u'.
-11. Strip quantifier / introduce witness with 'intro ab_exp u ab_u'.
-12. Strip quantifier / introduce witness with 'intro bc_exp u bc_u'.
-13. Prove the active mission target with 'apply PC2 ab_u bc_u'.
-
+1. We want to prove that if A ⊆ B and B ⊆ C, then A ⊆ C.
+2. The goal formula has already been provided to you in the environment.
+3. Open a sub-proof mission with 'mission goal'.
+4. Assume antecedent and set consequent as target with 'imply h_conj g_ac'.
+5. Decompose connective with 'and h_conj h_ab h_bc'.
+6. Expand/fold definition with 'fold subset 1 h_ab ab_exp'.
+7. Expand/fold definition with 'fold subset 1 h_bc bc_exp'.
+8. Expand/fold definition with 'fold subset'.
+9. Strip quantifier / introduce witness with 'intro u g_u'.
+10. Strip quantifier / introduce witness with 'intro ab_exp u ab_u'.
+11. Strip quantifier / introduce witness with 'intro bc_exp u bc_u'.
+12. Prove the active mission target with 'apply PC2 ab_u bc_u'.
 ## Walkthrough
 ```itp
 mission goal

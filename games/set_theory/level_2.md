@@ -25,7 +25,7 @@ Environment 0 (root)
 - QR1, QR2, PC, PC1, PC2
 
 ## Hints
-1. Level 2: First we will define the subset relation then prove that it is reflexive.
+1. First we will define the subset relation then prove that it is reflexive.
 2. In ZFC, every object is basically set(literally every). By object I mean any term(which also includes constants and variables)
 3. We say a set A is subset of B if every element of A is also an element of B. You can type *option + 2286* to type ⊆ in Macbook.
 4. Declare natural variable(s) with 'cv v3 A'.
@@ -36,7 +36,6 @@ Environment 0 (root)
 9. Expand/fold definition with 'fold sub sub_exp'.
 10. Strip quantifier / introduce witness with 'intro x step'.
 11. Prove the active mission target with 'apply PC2'.
-
 ## Walkthrough
 ```itp
 cv v3 A

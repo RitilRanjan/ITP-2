@@ -25,7 +25,7 @@ Environment 0 (root)
 - PC, PC1, PC2
 
 ## Hints
-1. Level 5: The intro Command The 'intro' command is a powerful tool to instantiate or introduce variables for '∀' and '∃' quantifiers, making the use of raw 'Q1' and 'Q2' axioms unnecessary.
+1. The 'intro' command is a powerful tool to instantiate or introduce variables for '∀' and '∃' quantifiers, making the use of raw 'Q1' and 'Q2' axioms unnecessary.
 2. There are 4 ways to use it: 1. '∀' in a premise (with '<target>'): 'intro f1 t'. If 'f1' is '∀x P(x)', this produces 'P(t)' where 't' is a term you provide. 2. '∃' in a premise (with '<target>'): 'intro f1 v'. If 'f1' is '∃x P(x)', this produces 'P(v)' for a *newly created variable* 'v'.
 3. 3. '∀' in the goal (no '<target>'): 'intro'. If the goal is '∀x P(x)', this changes the goal to 'P(v)' for a *newly created variable* 'v'. 4. '∃' in the goal (no '<target>'): 'intro t'. If the goal is '∃x P(x)', this changes the goal to 'P(t)' where 't' is a term you provide.
 4. Declare natural variable(s) with 'cv x y'.
@@ -34,7 +34,6 @@ Environment 0 (root)
 7. Assume antecedent and set consequent as target with 'imply hyp_all g_yy'.
 8. Strip quantifier / introduce witness with 'intro hyp_all y out_yy'.
 9. Prove the active mission target with 'apply PC2 out_yy'.
-
 ## Walkthrough
 ```itp
 cv x y
